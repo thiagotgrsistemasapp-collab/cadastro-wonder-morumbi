@@ -35,7 +35,10 @@
     };
   </script>
 
-  <!-- SheetJS confiável para .xls, .xlsx e .csv -->
+  <!-- Supabase JS v2 -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- SheetJS para .xls, .xlsx e .csv -->
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 
   <!-- QRCode.js -->
@@ -43,9 +46,6 @@
 
   <!-- Ícones Lucide -->
   <script src="https://unpkg.com/lucide@latest"></script>
-
-  <!-- Supabase JS v2 -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <style>
     body {
@@ -67,12 +67,10 @@
       animation: fadeIn 0.25s ease-out forwards;
     }
 
-    /* Guia oval sobre a câmera frontal */
     .face-guide-oval {
       box-shadow: 0 0 0 9999px rgba(11, 25, 44, 0.58);
     }
 
-    /* Estilos para impressão do Cartaz A4 */
     @media print {
       body * {
         visibility: hidden;
@@ -116,16 +114,16 @@
 
   <!-- ==================== CABEÇALHO INSTITUCIONAL TGR ==================== -->
   <header class="bg-tgr-navy text-white shadow-lg sticky top-0 z-40 border-b border-tgr-cyan/30 no-print">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
-      <div class="flex items-center justify-between gap-3">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-3">
+      <div class="flex items-center justify-between gap-2 sm:gap-3">
 
-        <!-- Logo Oficial TGR (SVG ou Personalizado) -->
-        <div class="flex items-center gap-3 sm:gap-4 min-w-0">
-          <div id="header-logo-container" class="flex items-center gap-2.5 shrink-0 cursor-pointer" onclick="goHomeResident()"></div>
+        <!-- Logo Oficial TGR -->
+        <div class="flex items-center gap-2.5 sm:gap-4 min-w-0 overflow-hidden">
+          <div id="header-logo-container" class="flex items-center gap-2 min-w-0 cursor-pointer" onclick="goHomeResident()"></div>
 
-          <div class="hidden md:block h-10 w-px bg-white/20 shrink-0"></div>
+          <div class="hidden lg:block h-10 w-px bg-white/20 shrink-0"></div>
 
-          <div class="hidden md:flex flex-col min-w-0">
+          <div class="hidden lg:flex flex-col min-w-0">
             <span class="text-sm font-display font-bold text-white tracking-tight flex items-center gap-1.5 truncate">
               <span class="w-2 h-2 rounded-full bg-tgr-emerald inline-block shrink-0"></span>
               Condomínio Wonder Morumbi
@@ -138,16 +136,16 @@
 
         <!-- Botões de Acesso Gestão / Visão Morador -->
         <div class="flex items-center gap-2 shrink-0">
-          <div id="header-sync-pill" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white/10 text-[11px] font-semibold text-slate-200 border border-white/10">
+          <div id="header-sync-pill" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white/10 text-[11px] font-semibold text-slate-200 border border-white/10">
             <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-            <span>Iniciando...</span>
+            <span>Conectando...</span>
           </div>
 
           <button
             id="btn-open-admin"
             type="button"
             onclick="openAdminFlow()"
-            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-tgr-navyLight hover:bg-white/10 text-white border border-tgr-cyan/40 text-xs sm:text-sm font-semibold transition shadow-sm"
+            class="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-2 rounded-xl bg-tgr-navyLight hover:bg-white/10 text-white border border-tgr-cyan/40 text-xs sm:text-sm font-semibold transition shadow-sm shrink-0"
           >
             <i data-lucide="shield-lock" class="w-4 h-4 text-tgr-cyan"></i>
             <span class="hidden sm:inline">Acesso Gestão</span>
@@ -158,10 +156,11 @@
             id="btn-back-resident"
             type="button"
             onclick="exitAdminPanel()"
-            class="hidden inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-tgr-cyan hover:bg-tgr-cyanDark text-white text-xs sm:text-sm font-semibold transition shadow-sm"
+            class="hidden inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-2 rounded-xl bg-tgr-cyan hover:bg-tgr-cyanDark text-white text-xs sm:text-sm font-semibold transition shadow-sm shrink-0"
           >
             <i data-lucide="arrow-left" class="w-4 h-4"></i>
-            <span>Visão Morador</span>
+            <span class="hidden sm:inline">Visão Morador</span>
+            <span class="sm:hidden">Morador</span>
           </button>
         </div>
 
@@ -189,7 +188,7 @@
               Atualização Cadastral • Wonder Morumbi
             </h1>
             <p class="text-xs sm:text-sm text-slate-300 mt-1">
-              Torres <strong class="text-white">VIEW, BREEZE &amp; PARK</strong> — Seus dados são privados e enviados diretamente à administração TGR.
+              Torres <strong class="text-white">VIEW, BREEZE &amp; PARK</strong> — Seus dados são privados e enviados diretamente à administração TGR Sistemas.
             </p>
           </div>
           <div id="cloud-status-badge" class="self-start sm:self-center inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 text-xs font-medium text-slate-200 border border-white/10 shrink-0">
@@ -199,10 +198,10 @@
         </div>
       </div>
 
-      <!-- ETAPA 1 DO MORADOR: ESCOLHA SEGURA (SEM LISTAR VIZINHOS) -->
+      <!-- ETAPA 1 DO MORADOR: ESCOLHA SEGURA -->
       <div id="resident-gate-step" class="grid grid-cols-1 lg:grid-cols-12 gap-6 animate-fade-in">
 
-        <!-- OPÇÃO A: LOCALIZAR MEU CADASTRO (VALIDAÇÃO SEGURA) -->
+        <!-- OPÇÃO A: LOCALIZAR MEU CADASTRO -->
         <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-5">
           <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-4">
             <div>
@@ -315,7 +314,7 @@
               </li>
               <li class="flex items-start gap-2">
                 <i data-lucide="check-circle-2" class="w-4 h-4 text-tgr-emerald shrink-0 mt-0.5"></i>
-                <span>Seus dados vão direto para a base segura da TGR Segurança Eletrônica.</span>
+                <span>Receba a confirmação direta no seu WhatsApp após concluir.</span>
               </li>
             </ul>
           </div>
@@ -500,7 +499,6 @@
               </div>
 
               <div class="flex-1 flex flex-col items-center justify-center">
-                <!-- Placeholder -->
                 <div id="photo-empty-state" class="w-full max-w-[250px] aspect-[3/4] rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 flex flex-col items-center justify-center p-6 text-center">
                   <div class="w-16 h-16 rounded-full bg-tgr-cyan/15 text-tgr-cyan flex items-center justify-center mb-3">
                     <i data-lucide="camera" class="w-8 h-8"></i>
@@ -509,7 +507,6 @@
                   <p class="text-xs text-slate-400 mt-1">Use a câmera frontal ou escolha da galeria</p>
                 </div>
 
-                <!-- Câmera Frontal -->
                 <div id="photo-camera-state" class="hidden w-full max-w-[270px] flex flex-col items-center">
                   <div class="relative w-full aspect-[3/4] rounded-2xl overflow-hidden bg-slate-900 shadow-inner">
                     <video id="camera-video" autoplay playsinline muted class="w-full h-full object-cover scale-x-[-1]"></video>
@@ -541,7 +538,6 @@
                   </div>
                 </div>
 
-                <!-- Preview -->
                 <div id="photo-preview-state" class="hidden w-full max-w-[250px] flex flex-col items-center">
                   <div class="relative w-full aspect-[3/4] rounded-2xl overflow-hidden border-2 border-slate-200 shadow-md bg-white">
                     <img id="photo-preview-img" src="" alt="Preview da Foto Facial" class="w-full h-full object-cover" />
@@ -556,10 +552,8 @@
                   </div>
                 </div>
 
-                <!-- Validação de Fundo -->
                 <div id="photo-validation-box" class="hidden w-full mt-4 rounded-xl p-3.5 text-xs border transition-all"></div>
 
-                <!-- Botões Câmera / Galeria -->
                 <div id="photo-action-buttons" class="grid grid-cols-2 gap-2.5 w-full mt-4">
                   <button
                     type="button"
@@ -684,21 +678,19 @@
           </div>
         </div>
 
-        <!-- Área de Importação Excel (Drag & Drop + Barra de Progresso em Lotes) -->
+        <!-- Importação & Exportação Excel -->
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div>
               <h3 class="text-base sm:text-lg font-display font-bold text-tgr-navy">Importação &amp; Exportação Excel</h3>
-              <p class="text-xs text-slate-500">Suporta planilhas .xls, .xlsx e .csv com mais de 1.200 moradores (importação em lotes de 300)</p>
+              <p class="text-xs text-slate-500">Sincronizado com Supabase • Suporta planilhas .xls, .xlsx e .csv</p>
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
               <button
-                id="btn-refresh-supabase"
                 type="button"
                 onclick="refreshFromSupabase(true)"
                 class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-tgr-cyan hover:bg-tgr-cyanDark text-white text-xs sm:text-sm font-semibold shadow-sm transition"
-                title="Recarregar moradores e configurações direto do Supabase"
               >
                 <i data-lucide="refresh-cw" class="w-4 h-4"></i>
                 Atualizar Dados
@@ -735,7 +727,6 @@
                 type="button"
                 onclick="exportBackupJSON()"
                 class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-tgr-navy border border-tgr-cyan/30 text-xs sm:text-sm font-semibold transition"
-                title="Baixar cópia completa (moradores, fotos, logo e PIN)"
               >
                 <i data-lucide="database-backup" class="w-4 h-4 text-tgr-cyan"></i>
                 Backup JSON
@@ -744,7 +735,6 @@
               <label
                 for="json-restore-input"
                 class="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition"
-                title="Restaurar cópia de segurança em outro computador"
               >
                 <i data-lucide="upload-cloud" class="w-4 h-4 text-tgr-navy"></i>
                 Restaurar JSON
@@ -753,7 +743,7 @@
             </div>
           </div>
 
-          <!-- Barra de Progresso da Importação -->
+          <!-- Barra de Progresso -->
           <div id="import-progress-box" class="hidden rounded-xl bg-sky-50 border border-tgr-cyan/30 p-4 space-y-2">
             <div class="flex items-center justify-between text-xs font-bold text-tgr-navy">
               <span id="import-progress-text" class="flex items-center gap-2">
@@ -815,7 +805,7 @@
           </div>
         </div>
 
-        <!-- Tabela Paginada (50 por página) -->
+        <!-- Tabela Paginada -->
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
@@ -842,7 +832,6 @@
             <p class="text-xs text-slate-400 mt-1">Importe a planilha Excel ou aguarde o envio dos moradores.</p>
           </div>
 
-          <!-- Controles de Paginação -->
           <div id="pagination-bar" class="hidden px-4 py-3 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
             <span id="pagination-info" class="text-slate-600 font-medium"></span>
             <div class="flex items-center gap-2">
@@ -873,16 +862,14 @@
       <!-- ------------------------------------------------------------------- -->
       <div id="admin-sub-divulgar" class="hidden space-y-6">
 
-        <!-- Alerta de Arquivo Local (file:// ou localhost) -->
         <div id="local-file-warning" class="hidden bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-start gap-3.5 shadow-sm">
           <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
             <i data-lucide="alert-triangle" class="w-5 h-5"></i>
           </div>
           <div class="text-xs sm:text-sm text-amber-900 space-y-1">
-            <p class="font-display font-bold text-amber-950">Atenção: você abriu este arquivo direto do computador (<code class="bg-amber-200/70 px-1.5 py-0.5 rounded font-mono text-[11px]">file:///</code>)</p>
+            <p class="font-display font-bold text-amber-950">Atenção: arquivo aberto localmente (<code class="bg-amber-200/70 px-1.5 py-0.5 rounded font-mono text-[11px]">file:///</code>)</p>
             <p class="leading-relaxed">
-              Links que começam com <strong>file:///</strong> ou <strong>localhost</strong> só existem dentro do seu computador e <strong>não abrem no celular dos moradores</strong> fora da sua rede.
-              Para o QR Code funcionar em qualquer celular, hospede este arquivo online (leva 1 minuto grátis no guia abaixo) e cole o link <strong>https://</strong> no campo abaixo.
+              Links locais não abrem no celular dos moradores. Cole o link <strong>https://</strong> do GitHub Pages abaixo para gerar o QR Code.
             </p>
           </div>
         </div>
@@ -895,7 +882,7 @@
                 Enviar para os Moradores
               </h3>
               <p class="text-xs text-slate-500 mt-1">
-                Defina o Link Público (<code class="font-mono">https://</code>) do aplicativo para gerar o QR Code, enviar no WhatsApp e imprimir o Cartaz A4.
+                Link Público (<code class="font-mono">https://</code>) do aplicativo para QR Code, WhatsApp e Cartaz A4.
               </p>
             </div>
 
@@ -907,7 +894,7 @@
                 <input
                   id="share-link-input"
                   type="url"
-                  placeholder="https://wonder-morumbi-tgr.netlify.app"
+                  placeholder="https://thiagotgrsistemasapp-collab.github.io/cadastro-wonder-morumbi/"
                   class="flex-1 px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-mono text-tgr-navy focus:outline-none focus:ring-2 focus:ring-tgr-cyan focus:bg-white transition"
                 />
                 <button
@@ -963,7 +950,7 @@
                 </div>
                 <p class="text-xs font-bold text-tgr-navy">Aguardando Link Público (https://)</p>
                 <p class="text-[11px] text-slate-500 leading-relaxed">
-                  Cole um link <strong>https://</strong> ao lado e clique em <strong>Salvar Link</strong> para gerar um QR Code válido.
+                  Cole um link <strong>https://</strong> ao lado e clique em <strong>Salvar Link</strong>.
                 </p>
               </div>
             </div>
@@ -988,41 +975,14 @@
             </div>
           </div>
         </div>
-
-        <!-- Mini-guia passo a passo: Como publicar grátis no GitHub Pages -->
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
-          <div class="flex items-center gap-2 mb-3">
-            <div class="w-8 h-8 rounded-lg bg-sky-50 text-tgr-cyan flex items-center justify-center">
-              <i data-lucide="globe" class="w-4 h-4"></i>
-            </div>
-            <div>
-              <h4 class="text-sm sm:text-base font-display font-bold text-tgr-navy">Como publicar este aplicativo grátis no GitHub Pages</h4>
-              <p class="text-xs text-slate-500">Para gerar seu link definitivo <code class="font-mono">https://</code> que funciona em qualquer celular</p>
-            </div>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs text-slate-600">
-            <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/80">
-              <span class="inline-block px-2 py-0.5 rounded-md bg-tgr-navy text-white font-bold text-[11px] mb-1.5">Passo 1</span>
-              <p>Crie um repositório <strong>Public</strong> no GitHub e envie este arquivo com o nome exato <strong class="text-tgr-navy font-mono">index.html</strong>.</p>
-            </div>
-            <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/80">
-              <span class="inline-block px-2 py-0.5 rounded-md bg-tgr-navy text-white font-bold text-[11px] mb-1.5">Passo 2</span>
-              <p>Vá em <strong>Settings → Pages</strong>, selecione a branch <strong class="text-tgr-cyan font-mono">main</strong> e a pasta <strong class="text-tgr-cyan font-mono">/ (root)</strong> e clique em <strong>Save</strong>.</p>
-            </div>
-            <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/80">
-              <span class="inline-block px-2 py-0.5 rounded-md bg-tgr-emerald text-white font-bold text-[11px] mb-1.5">Passo 3</span>
-              <p>Abra o link <strong class="text-tgr-navy font-mono">https://usuario.github.io/...</strong> gerado — o QR Code e o banco Supabase já estarão prontos!</p>
-            </div>
-          </div>
-        </div>
       </div>
 
       <!-- ------------------------------------------------------------------- -->
-      <!-- SUB-ABA 3: CONFIGURAÇÕES (LOGO COM COMPRESSÃO, PIN E LIMPAR BASE)   -->
+      <!-- SUB-ABA 3: CONFIGURAÇÕES                                            -->
       <!-- ------------------------------------------------------------------- -->
       <div id="admin-sub-config" class="hidden grid grid-cols-1 md:grid-cols-2 gap-6">
 
-        <!-- Upload de Logo Personalizado com Compressão -->
+        <!-- Upload de Logo Personalizado -->
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
           <div>
             <h3 class="text-lg font-display font-bold text-tgr-navy flex items-center gap-2">
@@ -1030,11 +990,10 @@
               Logo Personalizado (TGR)
             </h3>
             <p class="text-xs text-slate-500 mt-1">
-              Envie seu logo (PNG, JPG ou WEBP). O sistema redimensiona automaticamente (máx. 400px) e salva permanentemente na nuvem + armazenamento local.
+              Envie seu logo (PNG, JPG ou WEBP). O sistema redimensiona automaticamente e salva no Supabase.
             </p>
           </div>
 
-          <!-- Preview do Logo -->
           <div class="bg-tgr-navy rounded-2xl p-5 flex flex-col items-center justify-center min-h-[110px]">
             <div id="config-logo-preview"></div>
           </div>
@@ -1062,7 +1021,7 @@
           <canvas id="hidden-logo-canvas" class="hidden"></canvas>
         </div>
 
-        <!-- PIN e Manutenção da Base -->
+        <!-- PIN, Webhook WhatsApp e Manutenção -->
         <div class="space-y-6">
           <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
             <div class="flex items-center justify-between gap-2">
@@ -1074,7 +1033,7 @@
                 PIN padrão (1234)
               </span>
             </div>
-            <p class="text-xs text-slate-500">Altere o PIN abaixo para maior segurança. Ele fica salvo permanentemente neste navegador e na nuvem.</p>
+            <p class="text-xs text-slate-500">Altere o PIN abaixo para maior segurança. Ele fica salvo no Supabase.</p>
             <form id="config-pin-form" class="flex gap-2" onsubmit="saveNewPin(event)">
               <input
                 id="config-new-pin"
@@ -1093,13 +1052,39 @@
             <p id="pin-save-feedback" class="hidden text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2"></p>
           </div>
 
+          <!-- Webhook Opcional de Disparo Automático WhatsApp -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-3">
+            <h3 class="text-base font-display font-bold text-tgr-navy flex items-center gap-2">
+              <i data-lucide="message-square-check" class="w-5 h-5 text-tgr-emerald"></i>
+              Webhook WhatsApp Automático (Opcional)
+            </h3>
+            <p class="text-xs text-slate-500">
+              Se você utilizar n8n, Make, Z-API ou Evolution API, cole a URL do webhook para disparar a mensagem de confirmação automaticamente ao salvar o cadastro. Sem webhook, o morador recebe um botão direto para abrir o comprovante no WhatsApp.
+            </p>
+            <div class="flex gap-2">
+              <input
+                id="config-whatsapp-webhook"
+                type="url"
+                placeholder="https://seu-webhook.com/whatsapp-cadastro"
+                class="flex-1 px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono focus:outline-none focus:ring-2 focus:ring-tgr-cyan focus:bg-white"
+              />
+              <button
+                type="button"
+                onclick="saveWhatsappWebhook()"
+                class="px-4 py-2.5 rounded-xl bg-tgr-emerald hover:bg-emerald-600 text-white text-xs sm:text-sm font-bold transition shrink-0"
+              >
+                Salvar
+              </button>
+            </div>
+          </div>
+
           <div class="bg-white rounded-2xl border border-rose-200 shadow-sm p-5 sm:p-6 space-y-3">
             <h3 class="text-base font-display font-bold text-rose-700 flex items-center gap-2">
               <i data-lucide="trash-2" class="w-5 h-5"></i>
               Zona de Manutenção
             </h3>
             <p class="text-xs text-slate-500">
-              Precisa reimportar uma planilha limpa? Você pode apagar todos os registros atuais da base (nuvem e local).
+              Precisa reimportar uma planilha limpa? Você pode apagar todos os registros atuais do Supabase.
             </p>
             <button
               type="button"
@@ -1108,49 +1093,6 @@
             >
               <i data-lucide="alert-octagon" class="w-4 h-4"></i>
               Limpar Base de Moradores
-            </button>
-          </div>
-        </div>
-
-        <!-- Conexão com Banco de Dados em Nuvem (Opcional para Hospedagem Própria) -->
-        <div class="md:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <h3 class="text-lg font-display font-bold text-tgr-navy flex items-center gap-2">
-                <i data-lucide="cloud" class="w-5 h-5 text-tgr-cyan"></i>
-                Conexão com Banco de Dados em Nuvem (Opcional para Hospedagem Própria)
-              </h3>
-              <p class="text-xs text-slate-500 mt-1">
-                Se você hospedar este arquivo fora deste ambiente (ex: Netlify, Vercel ou site próprio), cole abaixo o JSON de configuração do seu projeto gratuito do Firebase para sincronizar todos os celulares em tempo real.
-              </p>
-            </div>
-            <span id="custom-fb-status" class="self-start sm:self-center px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-600 shrink-0">
-              Automático
-        <!-- Status da Conexão com Banco de Dados Supabase -->
-        <div class="md:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <h3 class="text-lg font-display font-bold text-tgr-navy flex items-center gap-2">
-                <i data-lucide="database" class="w-5 h-5 text-tgr-cyan"></i>
-                Banco de Dados em Nuvem (Supabase)
-              </h3>
-              <p class="text-xs text-slate-500 mt-1">
-                Conectado diretamente ao projeto <strong class="font-mono text-tgr-navy">oujnukhvssjoanmvsjlu.supabase.co</strong>. Todos os celulares e computadores sincronizam em tempo real com cache local (IndexedDB).
-              </p>
-            </div>
-            <span id="supabase-config-status" class="self-start sm:self-center px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200 shrink-0">
-              Verificando...
-            </span>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2.5">
-            <button
-              type="button"
-              onclick="refreshFromSupabase(true)"
-              class="px-4 py-2.5 rounded-xl bg-tgr-navy hover:bg-tgr-navyLight text-white text-xs sm:text-sm font-bold transition inline-flex items-center gap-2"
-            >
-              <i data-lucide="refresh-cw" class="w-4 h-4 text-tgr-cyan"></i>
-              Testar Conexão e Sincronizar Agora
             </button>
           </div>
         </div>
@@ -1194,7 +1136,7 @@
         <i data-lucide="shield-lock" class="w-6 h-6"></i>
       </div>
       <h3 class="text-lg font-display font-bold text-center text-tgr-navy">Acesso Restrito — Gestão TGR</h3>
-      <p class="text-xs text-center text-slate-500 mt-1">Digite o PIN administrativo (Padrão: 1234).</p>
+      <p class="text-xs text-center text-slate-500 mt-1">Digite o PIN administrativo.</p>
 
       <form id="pin-form" class="mt-4 space-y-3">
         <input
@@ -1239,7 +1181,7 @@
       </div>
       <div>
         <h3 class="text-lg font-display font-bold text-tgr-navy">Limpar Base de Dados?</h3>
-        <p class="text-xs text-slate-500 mt-1">Esta ação removerá todos os moradores cadastrados. Recomenda-se exportar o Excel antes.</p>
+        <p class="text-xs text-slate-500 mt-1">Esta ação removerá todos os moradores cadastrados no Supabase. Recomenda-se exportar o Excel antes.</p>
       </div>
       <div class="grid grid-cols-2 gap-2.5">
         <button type="button" onclick="closeClearDbModal()" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold">
@@ -1252,15 +1194,15 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL DE COMPROVANTE (MORADOR) ==================== -->
+  <!-- ==================== MODAL DE COMPROVANTE + WHATSAPP (MORADOR) ==================== -->
   <div id="success-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-tgr-navy/75 backdrop-blur-sm no-print">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl animate-fade-in border border-slate-200">
       <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-tgr-emerald flex items-center justify-center mx-auto mb-4">
         <i data-lucide="check-circle-2" class="w-8 h-8"></i>
       </div>
       <h3 class="text-xl font-display font-bold text-center text-tgr-navy">Cadastro Enviado com Sucesso!</h3>
-      <p class="text-xs sm:text-sm text-center text-slate-500 mt-1">
-        Obrigado! Seus dados foram recebidos pela equipe da <strong>TGR Segurança Eletrônica</strong>.
+      <p class="text-xs sm:text-sm text-center text-slate-600 mt-1 leading-relaxed">
+        Seus dados foram recebidos e serão analisados pela empresa <strong>TGR Sistemas</strong> para liberação no controle de acesso.
       </p>
 
       <div class="mt-4 bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-2 text-xs">
@@ -1286,9 +1228,24 @@
         </div>
       </div>
 
-      <button type="button" onclick="closeSuccessModal()" class="w-full mt-5 py-3 px-4 rounded-xl bg-tgr-navy hover:bg-tgr-navyLight text-white text-sm font-bold transition">
-        Concluir
-      </button>
+      <div class="mt-4 space-y-2.5">
+        <button
+          type="button"
+          onclick="openResidentWhatsappReceipt()"
+          class="w-full py-3.5 px-4 rounded-xl bg-tgr-emerald hover:bg-emerald-600 text-white text-sm font-bold shadow-md shadow-emerald-500/20 transition flex items-center justify-center gap-2"
+        >
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          Receber Comprovante no Meu WhatsApp
+        </button>
+
+        <button
+          type="button"
+          onclick="closeSuccessModal()"
+          class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-tgr-navy text-sm font-bold transition"
+        >
+          Concluir
+        </button>
+      </div>
     </div>
   </div>
 
@@ -1303,18 +1260,183 @@
     </div>
   </footer>
 
-  <!-- ==================== SCRIPT PRINCIPAL ==================== -->
+  <!-- ==================== SCRIPT PRINCIPAL (SUPABASE + LOCAL-FIRST) ==================== -->
   <script>
     // =========================================================================
-    // 0. CONFIGURAÇÃO SUPABASE JS v2
+    // 1. CONEXÃO SUPABASE
     // =========================================================================
     const SUPABASE_URL = 'https://oujnukhvssjoanmvsjlu.supabase.co';
-    const SUPABASE_KEY = 'sb_publishable_2CjozbjNwh8j_tHL8rJc8Q_YOVJIdS8';
-    const supabaseClient = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+    const SUPABASE_ANON_KEY = 'sb_publishable_2CjozbjNwh8j_tHL8rJc8Q_YOVJIdS8';
 
-    function toSupabaseRow(r) {
+    let sb = null;
+    try {
+      if (window.supabase && SUPABASE_URL && SUPABASE_ANON_KEY) {
+        sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      }
+    } catch (e) {
+      console.warn('Erro ao inicializar Supabase:', e);
+    }
+
+    // =========================================================================
+    // 2. LOGO VETORIAL OFICIAL TGR
+    // =========================================================================
+    function getOfficialTgrLogoSVG(scale = 'header') {
+      const isPoster = scale === 'poster';
+      const svgSize = isPoster ? 'width="84" height="94"' : 'width="38" height="44"';
+      const titleClass = isPoster ? 'text-5xl' : 'text-xl sm:text-2xl';
+      const subClass = isPoster ? 'text-xs tracking-[0.2em]' : 'text-[8px] sm:text-[9px] tracking-[0.12em]';
+
+      return `
+        <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
+          <svg ${svgSize} viewBox="0 0 100 112" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Oficial TGR" class="shrink-0 drop-shadow-md">
+            <path d="M50 4L92 19V53C92 80 73.5 99.5 50 108C26.5 99.5 8 80 8 53V19L50 4Z" fill="#0B192C" stroke="#FFFFFF" stroke-width="5.5" stroke-linejoin="round"/>
+            <path d="M50 8.5L88 22V53C88 77.5 71 95.5 50 103.5V8.5Z" fill="#00A8E8"/>
+            <path d="M40 24H31L22 33V43" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="40" cy="24" r="4" fill="#FFFFFF"/>
+            <circle cx="22" cy="44" r="4" fill="#FFFFFF"/>
+            <path d="M35 45H27L21 51V62" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="35" cy="45" r="4" fill="#FFFFFF"/>
+            <path d="M41 78H31L24 71" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="41" cy="78" r="4" fill="#FFFFFF"/>
+            <path d="M50 37C44.5 37 40 41.5 40 47C40 50.6 42 53.7 45 55.4L42.5 72H50V37Z" fill="#00A8E8"/>
+            <path d="M50 37C55.5 37 60 41.5 60 47C60 50.6 58 53.7 55 55.4L57.5 72H50V37Z" fill="#0B192C"/>
+          </svg>
+          <div class="leading-none text-left min-w-0">
+            <div class="font-tech font-extrabold ${titleClass} tracking-wider flex items-baseline">
+              <span class="text-[#00A8E8]">T</span><span class="text-white">GR</span>
+            </div>
+            <div class="font-tech font-bold ${subClass} text-[#00A8E8] uppercase mt-0.5 truncate">
+              SISTEMA DE SEGURANÇA ELETRÔNICA
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 3. LOCAL-FIRST STORAGE (localStorage + IndexedDB)
+    // =========================================================================
+    const LS_KEYS = {
+      PIN: 'tgr_wm_pin',
+      LOGO: 'tgr_wm_logo',
+      PUBLIC_URL: 'tgr_wm_public_url',
+      WHATSAPP_WEBHOOK: 'tgr_wm_wa_webhook',
+    };
+
+    function lsGet(key) {
+      try { return window.localStorage.getItem(key); } catch (e) { return null; }
+    }
+
+    function lsSet(key, value) {
+      try {
+        if (!value) window.localStorage.removeItem(key);
+        else window.localStorage.setItem(key, String(value));
+      } catch (e) {}
+    }
+
+    const IDB_NAME = 'TGR_WonderMorumbi_DB';
+    let idbInstance = null;
+
+    function openIndexedDB() {
+      return new Promise((resolve, reject) => {
+        if (idbInstance) return resolve(idbInstance);
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const database = e.target.result;
+          if (!database.objectStoreNames.contains('residents')) database.createObjectStore('residents', { keyPath: 'id' });
+          if (!database.objectStoreNames.contains('settings')) database.createObjectStore('settings', { keyPath: 'key' });
+        };
+        req.onsuccess = (e) => { idbInstance = e.target.result; resolve(idbInstance); };
+        req.onerror = (e) => reject(e.target.error);
+      });
+    }
+
+    async function idbGetAllResidents() {
+      try {
+        const database = await openIndexedDB();
+        return await new Promise((resolve) => {
+          const tx = database.transaction('residents', 'readonly');
+          const req = tx.objectStore('residents').getAll();
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => resolve([]);
+        });
+      } catch (e) { return []; }
+    }
+
+    async function idbPutResident(item) {
+      try {
+        const database = await openIndexedDB();
+        return await new Promise((resolve) => {
+          const tx = database.transaction('residents', 'readwrite');
+          tx.objectStore('residents').put(item);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        });
+      } catch (e) {}
+    }
+
+    async function idbBulkPutResidents(items) {
+      try {
+        const database = await openIndexedDB();
+        return await new Promise((resolve) => {
+          const tx = database.transaction('residents', 'readwrite');
+          const store = tx.objectStore('residents');
+          items.forEach((item) => store.put(item));
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        });
+      } catch (e) {}
+    }
+
+    async function idbClearResidents() {
+      try {
+        const database = await openIndexedDB();
+        return await new Promise((resolve) => {
+          const tx = database.transaction('residents', 'readwrite');
+          tx.objectStore('residents').clear();
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        });
+      } catch (e) {}
+    }
+
+    async function idbSetSetting(key, value) {
+      try {
+        const database = await openIndexedDB();
+        return await new Promise((resolve) => {
+          const tx = database.transaction('settings', 'readwrite');
+          tx.objectStore('settings').put({ key, value });
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        });
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 4. ESTADO GLOBAL & CONVERSÃO SUPABASE
+    // =========================================================================
+    let residents = [];
+    let currentPin = '1234';
+    let appConfig = {
+      pin: '1234',
+      customLogo: '',
+      publicUrl: '',
+      whatsappWebhook: '',
+    };
+
+    let lastSubmittedReceipt = null;
+    let isAdminAuthenticated = false;
+    let currentPage = 1;
+    const PAGE_SIZE = 50;
+
+    let currentPlates = [];
+    let currentPhotoBase64 = '';
+    let currentPhotoStatus = 'Pendente';
+    let cameraStream = null;
+
+    function toDbRow(r) {
       return {
-        id: String(r.id),
+        id: r.id,
         unidade: r.unidade || '',
         torre: r.torre || '',
         apartamento: r.apartamento || '',
@@ -1330,13 +1452,13 @@
         status_foto: r.statusFoto || 'Pendente',
         atualizado_em: r.atualizadoEm || '',
         atualizado: !!r.atualizado,
-        updated_at_ms: Number(r.updatedAtMs || Date.now()),
+        updated_at_ms: r.updatedAtMs || Date.now(),
       };
     }
 
-    function fromSupabaseRow(row) {
+    function fromDbRow(row) {
       return {
-        id: String(row.id),
+        id: row.id,
         unidade: row.unidade || '',
         torre: row.torre || '',
         apartamento: row.apartamento || '',
@@ -1356,212 +1478,6 @@
       };
     }
 
-    // =========================================================================
-    // 1. LOGO VETORIAL OFICIAL TGR
-    // =========================================================================
-    function getOfficialTgrLogoSVG(scale = 'header') {
-      const isPoster = scale === 'poster';
-      const svgSize = isPoster ? 'width="84" height="94"' : 'width="46" height="52"';
-      const titleClass = isPoster ? 'text-5xl' : 'text-2xl sm:text-3xl';
-      const subClass = isPoster ? 'text-xs tracking-[0.2em]' : 'text-[9px] sm:text-[10px] tracking-[0.14em]';
-
-      return `
-        <div class="flex items-center gap-3">
-          <svg ${svgSize} viewBox="0 0 100 112" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Oficial TGR" class="shrink-0 drop-shadow-md">
-            <path d="M50 4L92 19V53C92 80 73.5 99.5 50 108C26.5 99.5 8 80 8 53V19L50 4Z" fill="#0B192C" stroke="#FFFFFF" stroke-width="5.5" stroke-linejoin="round"/>
-            <path d="M50 8.5L88 22V53C88 77.5 71 95.5 50 103.5V8.5Z" fill="#00A8E8"/>
-            <path d="M40 24H31L22 33V43" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="40" cy="24" r="4" fill="#FFFFFF"/>
-            <circle cx="22" cy="44" r="4" fill="#FFFFFF"/>
-            <path d="M35 45H27L21 51V62" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="35" cy="45" r="4" fill="#FFFFFF"/>
-            <path d="M41 78H31L24 71" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="41" cy="78" r="4" fill="#FFFFFF"/>
-            <path d="M50 37C44.5 37 40 41.5 40 47C40 50.6 42 53.7 45 55.4L42.5 72H50V37Z" fill="#00A8E8"/>
-            <path d="M50 37C55.5 37 60 41.5 60 47C60 50.6 58 53.7 55 55.4L57.5 72H50V37Z" fill="#0B192C"/>
-          </svg>
-          <div class="leading-none text-left">
-            <div class="font-tech font-extrabold ${titleClass} tracking-wider flex items-baseline">
-              <span class="text-[#00A8E8]">T</span><span class="text-white">GR</span>
-            </div>
-            <div class="font-tech font-bold ${subClass} text-[#00A8E8] uppercase mt-0.5 whitespace-nowrap">
-              SISTEMA DE SEGURANÇA ELETRÔNICA
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    // =========================================================================
-    // 2. ARQUITETURA LOCAL-FIRST: localStorage + IndexedDB (TGR_WonderMorumbi_DB)
-    // =========================================================================
-    const LS_KEYS = {
-      PIN: 'tgr_wm_pin',
-      LOGO: 'tgr_wm_logo',
-      PUBLIC_URL: 'tgr_wm_public_url',
-    };
-
-    function lsGet(key) {
-      try {
-        return window.localStorage.getItem(key);
-      } catch (e) {
-        return null;
-      }
-    }
-
-    function lsSet(key, value) {
-      try {
-        if (value === null || value === undefined || value === '') {
-          window.localStorage.removeItem(key);
-        } else {
-          window.localStorage.setItem(key, String(value));
-        }
-        return true;
-      } catch (e) {
-        console.warn('localStorage indisponível ou cheio:', e);
-        return false;
-      }
-    }
-
-    const IDB_NAME = 'TGR_WonderMorumbi_DB';
-    const IDB_VERSION = 1;
-    let idbInstance = null;
-
-    function openIndexedDB() {
-      return new Promise((resolve, reject) => {
-        if (idbInstance) return resolve(idbInstance);
-        const req = indexedDB.open(IDB_NAME, IDB_VERSION);
-        req.onupgradeneeded = (e) => {
-          const database = e.target.result;
-          if (!database.objectStoreNames.contains('residents')) {
-            database.createObjectStore('residents', { keyPath: 'id' });
-          }
-          if (!database.objectStoreNames.contains('settings')) {
-            database.createObjectStore('settings', { keyPath: 'key' });
-          }
-        };
-        req.onsuccess = (e) => {
-          idbInstance = e.target.result;
-          resolve(idbInstance);
-        };
-        req.onerror = (e) => reject(e.target.error);
-      });
-    }
-
-    async function idbGetAllResidents() {
-      try {
-        const database = await openIndexedDB();
-        return await new Promise((resolve, reject) => {
-          const tx = database.transaction('residents', 'readonly');
-          const req = tx.objectStore('residents').getAll();
-          req.onsuccess = () => resolve(req.result || []);
-          req.onerror = () => reject(req.error);
-        });
-      } catch (e) {
-        console.warn('Erro IndexedDB getAllResidents:', e);
-        return [];
-      }
-    }
-
-    async function idbPutResident(item) {
-      try {
-        const database = await openIndexedDB();
-        return await new Promise((resolve, reject) => {
-          const tx = database.transaction('residents', 'readwrite');
-          tx.objectStore('residents').put(item);
-          tx.oncomplete = () => resolve(true);
-          tx.onerror = () => reject(tx.error);
-        });
-      } catch (e) {
-        console.warn('Erro IndexedDB putResident:', e);
-      }
-    }
-
-    async function idbBulkPutResidents(items) {
-      try {
-        const database = await openIndexedDB();
-        return await new Promise((resolve, reject) => {
-          const tx = database.transaction('residents', 'readwrite');
-          const store = tx.objectStore('residents');
-          items.forEach((item) => store.put(item));
-          tx.oncomplete = () => resolve(true);
-          tx.onerror = () => reject(tx.error);
-        });
-      } catch (e) {
-        console.warn('Erro IndexedDB bulkPutResidents:', e);
-      }
-    }
-
-    async function idbClearResidents() {
-      try {
-        const database = await openIndexedDB();
-        return await new Promise((resolve, reject) => {
-          const tx = database.transaction('residents', 'readwrite');
-          tx.objectStore('residents').clear();
-          tx.oncomplete = () => resolve(true);
-          tx.onerror = () => reject(tx.error);
-        });
-      } catch (e) {
-        console.warn('Erro IndexedDB clearResidents:', e);
-      }
-    }
-
-    async function idbGetSetting(key) {
-      try {
-        const database = await openIndexedDB();
-        return await new Promise((resolve, reject) => {
-          const tx = database.transaction('settings', 'readonly');
-          const req = tx.objectStore('settings').get(key);
-          req.onsuccess = () => resolve(req.result ? req.result.value : null);
-          req.onerror = () => reject(req.error);
-        });
-      } catch (e) {
-        return null;
-      }
-    }
-
-    async function idbSetSetting(key, value) {
-      try {
-        const database = await openIndexedDB();
-        return await new Promise((resolve, reject) => {
-          const tx = database.transaction('settings', 'readwrite');
-          tx.objectStore('settings').put({ key, value });
-          tx.oncomplete = () => resolve(true);
-          tx.onerror = () => reject(tx.error);
-        });
-      } catch (e) {
-        console.warn('Erro IndexedDB setSetting:', e);
-      }
-    }
-
-    // =========================================================================
-    // 3. ESTADO GLOBAL E SINCRONIZAÇÃO COM SUPABASE (LOCAL-FIRST)
-    // =========================================================================
-    let useCloud = false;
-
-    let residents = [];
-    let currentPin = '1234';
-    let appConfig = {
-      pin: '1234',
-      customLogo: '',
-      publicUrl: '',
-    };
-
-    let isAdminAuthenticated = false;
-    let currentPage = 1;
-    const PAGE_SIZE = 50;
-
-    let currentPlates = [];
-    let currentPhotoBase64 = '';
-    let currentPhotoStatus = 'Pendente';
-    let cameraStream = null;
-
-    function isLocalEnvironment() {
-      const proto = window.location.protocol;
-      const host = window.location.hostname;
-      return proto === 'file:' || host === 'localhost' || host === '127.0.0.1';
-    }
-
     function updateStorageBadge(mode, text) {
       const dotColor =
         mode === 'cloud'
@@ -1575,24 +1491,7 @@
       const el1 = document.getElementById('cloud-status-badge');
       const el2 = document.getElementById('header-sync-pill');
       if (el1) el1.innerHTML = html;
-      if (el2) {
-        el2.innerHTML = html;
-        el2.classList.remove('hidden');
-      }
-
-      const cfgBadge = document.getElementById('supabase-config-status');
-      if (cfgBadge) {
-        if (mode === 'cloud') {
-          cfgBadge.textContent = 'Conectado (Supabase)';
-          cfgBadge.className = 'self-start sm:self-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0';
-        } else if (mode === 'saving') {
-          cfgBadge.textContent = 'Sincronizando...';
-          cfgBadge.className = 'self-start sm:self-center px-3 py-1 rounded-full text-xs font-bold bg-sky-50 text-tgr-navy border border-tgr-cyan/30 shrink-0';
-        } else {
-          cfgBadge.textContent = 'Modo Offline (Local)';
-          cfgBadge.className = 'self-start sm:self-center px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200 shrink-0';
-        }
-      }
+      if (el2) el2.innerHTML = html;
     }
 
     function updatePinStatusUI() {
@@ -1607,133 +1506,127 @@
       }
     }
 
-    // PASSO 1 DA INICIALIZAÇÃO: Carregamento imediato Local-First (localStorage + IndexedDB)
-    async function loadLocalStateImmediately() {
-      const lsPin = lsGet(LS_KEYS.PIN);
-      const lsLogo = lsGet(LS_KEYS.LOGO);
-      const lsUrl = lsGet(LS_KEYS.PUBLIC_URL);
-
-      const idbPin = lsPin ? null : await idbGetSetting('pin');
-      const idbLogo = lsLogo ? null : await idbGetSetting('customLogo');
-      const idbUrl = lsUrl ? null : await idbGetSetting('publicUrl');
-
-      currentPin = lsPin || idbPin || '1234';
+    async function loadLocalFirst() {
+      currentPin = lsGet(LS_KEYS.PIN) || '1234';
       appConfig.pin = currentPin;
-      appConfig.customLogo = lsLogo || idbLogo || '';
-      appConfig.publicUrl = lsUrl || idbUrl || '';
+      appConfig.customLogo = lsGet(LS_KEYS.LOGO) || '';
+      appConfig.publicUrl = lsGet(LS_KEYS.PUBLIC_URL) || '';
+      appConfig.whatsappWebhook = lsGet(LS_KEYS.WHATSAPP_WEBHOOK) || '';
 
-      if (!lsPin && idbPin) lsSet(LS_KEYS.PIN, idbPin);
-      if (!lsLogo && idbLogo) lsSet(LS_KEYS.LOGO, idbLogo);
-      if (!lsUrl && idbUrl) lsSet(LS_KEYS.PUBLIC_URL, idbUrl);
+      const whInput = document.getElementById('config-whatsapp-webhook');
+      if (whInput) whInput.value = appConfig.whatsappWebhook;
 
       renderLogos();
       updatePinStatusUI();
       syncShareLinkInput();
 
-      const savedResidents = await idbGetAllResidents();
-      if (savedResidents.length > 0) {
-        savedResidents.sort((a, b) => (b.updatedAtMs || 0) - (a.updatedAtMs || 0));
-        residents = savedResidents;
+      const localList = await idbGetAllResidents();
+      if (localList.length > 0) {
+        localList.sort((a, b) => (b.updatedAtMs || 0) - (a.updatedAtMs || 0));
+        residents = localList;
       }
       updateKPIs();
       renderTable();
-      updateStorageBadge('local', 'Carregado localmente...');
     }
 
-    // Busca paginada em blocos de 1000 para trazer 1.233+ moradores do Supabase
-    async function fetchAllResidentsFromSupabase() {
-      const PAGE_LIMIT = 1000;
-      let allRows = [];
-      let from = 0;
-
-      while (true) {
-        const to = from + PAGE_LIMIT - 1;
-        const { data, error } = await supabaseClient
-          .from('moradores')
-          .select('*')
-          .order('updated_at_ms', { ascending: false })
-          .range(from, to);
-
-        if (error) throw error;
-        if (!data || data.length === 0) break;
-
-        allRows = allRows.concat(data);
-        if (data.length < PAGE_LIMIT) break;
-        from += PAGE_LIMIT;
-      }
-
-      return allRows.map(fromSupabaseRow);
-    }
-
-    // PASSO 2 DA INICIALIZAÇÃO (e botão "Atualizar Dados"): Sincroniza com Supabase
-    window.refreshFromSupabase = async function (showFeedback = false) {
-      if (!supabaseClient) {
-        updateStorageBadge('local', 'Salvo localmente (este navegador)');
-        if (showFeedback) showToast('Biblioteca Supabase indisponível offline.', 'warning');
+    window.refreshFromSupabase = async function (manual = false) {
+      if (!sb) {
+        updateStorageBadge('local', 'Modo Local');
         return;
       }
 
       try {
-        updateStorageBadge('saving', 'Sincronizando Supabase...');
+        updateStorageBadge('saving', 'Sincronizando...');
 
-        // 1. Configurações (pin, customLogo, publicUrl)
-        const { data: cfgRows, error: cfgErr } = await supabaseClient.from('config').select('*');
-        if (cfgErr) throw cfgErr;
-
-        if (cfgRows && cfgRows.length > 0) {
-          const cfgMap = {};
+        // 1. Configurações
+        const { data: cfgRows, error: cfgErr } = await sb.from('config').select('*');
+        if (!cfgErr && Array.isArray(cfgRows)) {
           cfgRows.forEach((row) => {
-            cfgMap[row.key] = row.value || '';
+            if (row.key === 'pin' && row.value) {
+              currentPin = row.value;
+              appConfig.pin = row.value;
+              lsSet(LS_KEYS.PIN, row.value);
+            }
+            if (row.key === 'customLogo') {
+              appConfig.customLogo = row.value || '';
+              lsSet(LS_KEYS.LOGO, appConfig.customLogo);
+            }
+            if (row.key === 'publicUrl' && row.value) {
+              appConfig.publicUrl = row.value;
+              lsSet(LS_KEYS.PUBLIC_URL, row.value);
+            }
+            if (row.key === 'whatsappWebhook') {
+              appConfig.whatsappWebhook = row.value || '';
+              lsSet(LS_KEYS.WHATSAPP_WEBHOOK, appConfig.whatsappWebhook);
+              const whInput = document.getElementById('config-whatsapp-webhook');
+              if (whInput) whInput.value = appConfig.whatsappWebhook;
+            }
           });
-
-          if (cfgMap.pin) {
-            currentPin = cfgMap.pin;
-            appConfig.pin = cfgMap.pin;
-            lsSet(LS_KEYS.PIN, cfgMap.pin);
-            await idbSetSetting('pin', cfgMap.pin);
-          }
-          if (cfgMap.customLogo !== undefined) {
-            appConfig.customLogo = cfgMap.customLogo;
-            lsSet(LS_KEYS.LOGO, cfgMap.customLogo);
-            await idbSetSetting('customLogo', cfgMap.customLogo);
-          }
-          if (cfgMap.publicUrl !== undefined) {
-            appConfig.publicUrl = cfgMap.publicUrl;
-            lsSet(LS_KEYS.PUBLIC_URL, cfgMap.publicUrl);
-            await idbSetSetting('publicUrl', cfgMap.publicUrl);
-          }
-
           renderLogos();
           updatePinStatusUI();
           syncShareLinkInput();
         }
 
-        // 2. Moradores (busca paginada em blocos de 1000)
-        const cloudResidents = await fetchAllResidentsFromSupabase();
-        if (cloudResidents.length > 0) {
-          residents = cloudResidents;
+        // 2. Moradores paginados
+        let allCloudRows = [];
+        let from = 0;
+        const step = 1000;
+        while (true) {
+          const { data: pageRows, error: morErr } = await sb
+            .from('moradores')
+            .select('*')
+            .order('updated_at_ms', { ascending: false })
+            .range(from, from + step - 1);
+
+          if (morErr) throw morErr;
+          if (!pageRows || pageRows.length === 0) break;
+          allCloudRows = allCloudRows.concat(pageRows);
+          if (pageRows.length < step) break;
+          from += step;
+        }
+
+        if (allCloudRows.length > 0) {
+          const mapped = allCloudRows.map(fromDbRow);
+          mapped.sort((a, b) => (b.updatedAtMs || 0) - (a.updatedAtMs || 0));
+          residents = mapped;
           await idbClearResidents();
-          await idbBulkPutResidents(cloudResidents);
+          await idbBulkPutResidents(mapped);
           updateKPIs();
           renderTable();
         }
 
-        useCloud = true;
         updateStorageBadge('cloud', 'Sincronizado na Nuvem (Supabase)');
-        if (showFeedback) {
-          showToast(`Sincronizado com Supabase (${residents.length} moradores)!`, 'success');
-        }
+        if (manual) showToast('Dados atualizados do Supabase!', 'success');
       } catch (err) {
-        console.warn('Supabase indisponível — operando em modo Local-First:', err);
-        useCloud = false;
-        updateStorageBadge('local', 'Salvo localmente (este navegador)');
-        if (showFeedback) {
-          showToast('Não foi possível conectar ao Supabase. Usando cache local.', 'warning');
-        }
+        console.warn('Erro ao sincronizar com Supabase:', err);
+        updateStorageBadge('local', 'Salvo localmente (offline)');
+        if (manual) showToast('Não foi possível conectar ao Supabase agora.', 'warning');
       }
     };
 
-    // Salvamento Local-First + Supabase de Morador
+    async function saveConfigKeyToSupabase(key, value) {
+      lsSet(
+        key === 'pin'
+          ? LS_KEYS.PIN
+          : key === 'customLogo'
+          ? LS_KEYS.LOGO
+          : key === 'whatsappWebhook'
+          ? LS_KEYS.WHATSAPP_WEBHOOK
+          : LS_KEYS.PUBLIC_URL,
+        value
+      );
+      await idbSetSetting(key, value);
+
+      if (!sb) return;
+      try {
+        const { error } = await sb.from('config').upsert({ key, value: value || '' }, { onConflict: 'key' });
+        if (error) throw error;
+        updateStorageBadge('cloud', 'Sincronizado na Nuvem (Supabase)');
+      } catch (e) {
+        console.warn('Erro ao salvar config no Supabase:', e);
+      }
+    }
+
     async function saveResidentToDB(residentObj) {
       updateStorageBadge('saving', 'Salvando...');
       await idbPutResident(residentObj);
@@ -1745,50 +1638,36 @@
       updateKPIs();
       renderTable();
 
-      if (supabaseClient) {
+      if (sb) {
         try {
-          const { error } = await supabaseClient
-            .from('moradores')
-            .upsert(toSupabaseRow(residentObj));
+          const { error } = await sb.from('moradores').upsert(toDbRow(residentObj), { onConflict: 'id' });
           if (error) throw error;
-          useCloud = true;
           updateStorageBadge('cloud', 'Sincronizado na Nuvem (Supabase)');
-          return;
         } catch (e) {
-          console.warn('Erro ao salvar morador no Supabase (já salvo localmente):', e);
+          console.warn('Erro ao gravar morador no Supabase:', e);
+          updateStorageBadge('local', 'Salvo localmente');
         }
       }
-      updateStorageBadge('local', 'Salvo localmente (este navegador)');
-    }
 
-    // Salvamento Local-First + Supabase de Configurações (PIN, Logo, Link Público)
-    async function saveBrandingLocalFirst() {
-      lsSet(LS_KEYS.PIN, appConfig.pin);
-      lsSet(LS_KEYS.LOGO, appConfig.customLogo);
-      lsSet(LS_KEYS.PUBLIC_URL, appConfig.publicUrl);
-
-      await idbSetSetting('pin', appConfig.pin);
-      await idbSetSetting('customLogo', appConfig.customLogo);
-      await idbSetSetting('publicUrl', appConfig.publicUrl);
-
-      if (supabaseClient) {
+      // Disparo opcional via Webhook se configurado na Gestão
+      if (appConfig.whatsappWebhook) {
         try {
-          const { error } = await supabaseClient.from('config').upsert([
-            { key: 'pin', value: appConfig.pin || '1234' },
-            { key: 'customLogo', value: appConfig.customLogo || '' },
-            { key: 'publicUrl', value: appConfig.publicUrl || '' },
-          ]);
-          if (error) throw error;
-          useCloud = true;
-          updateStorageBadge('cloud', 'Sincronizado na Nuvem (Supabase)');
-        } catch (e) {
-          console.warn('Configuração salva localmente; Supabase indisponível:', e);
-        }
+          fetch(appConfig.whatsappWebhook, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              evento: 'cadastro_atualizado',
+              condominio: 'Wonder Morumbi',
+              empresa: 'TGR Sistemas',
+              morador: residentObj,
+            }),
+          }).catch(() => {});
+        } catch (e) {}
       }
     }
 
     // =========================================================================
-    // 4. LOGO PERSONALIZADO (REDIMENSIONAMENTO + LOCAL-FIRST)
+    // 5. LOGO PERSONALIZADO
     // =========================================================================
     function renderLogos() {
       const headerEl = document.getElementById('header-logo-container');
@@ -1796,7 +1675,7 @@
       const configPreviewEl = document.getElementById('config-logo-preview');
 
       if (appConfig.customLogo) {
-        const imgHeader = `<img src="${appConfig.customLogo}" alt="Logo TGR" class="h-12 sm:h-14 w-auto max-w-[230px] object-contain" />`;
+        const imgHeader = `<img src="${appConfig.customLogo}" alt="Logo TGR" class="h-10 sm:h-12 w-auto max-w-[180px] sm:max-w-[230px] object-contain" />`;
         const imgPoster = `<img src="${appConfig.customLogo}" alt="Logo TGR" class="h-24 w-auto max-w-[340px] object-contain mx-auto" />`;
         if (headerEl) headerEl.innerHTML = imgHeader;
         if (posterEl) posterEl.innerHTML = imgPoster;
@@ -1848,23 +1727,18 @@
 
             appConfig.customLogo = dataUrl;
             renderLogos();
-            await saveBrandingLocalFirst();
+            await saveConfigKeyToSupabase('customLogo', dataUrl);
 
             if (feedback) {
-              feedback.textContent = '✅ Logo salvo com sucesso! Ele permanecerá salvo ao recarregar a página.';
+              feedback.textContent = '✅ Logo salvo com sucesso no Supabase!';
               feedback.classList.remove('hidden');
             }
             showToast('Logo salvo com sucesso!', 'success');
           } catch (err) {
-            console.error('Erro ao salvar logo:', err);
             showToast('Erro ao processar a imagem do logo.', 'error');
           } finally {
             btnText.textContent = 'Escolher Imagem do Logo';
           }
-        };
-        img.onerror = () => {
-          btnText.textContent = 'Escolher Imagem do Logo';
-          showToast('Arquivo de imagem inválido.', 'error');
         };
         img.src = e.target.result;
       };
@@ -1875,24 +1749,20 @@
     window.restoreDefaultLogo = async function () {
       appConfig.customLogo = '';
       renderLogos();
-      await saveBrandingLocalFirst();
+      await saveConfigKeyToSupabase('customLogo', '');
       const feedback = document.getElementById('logo-save-feedback');
       if (feedback) {
-        feedback.textContent = 'Logo padrão oficial da TGR restaurado e salvo.';
+        feedback.textContent = 'Logo padrão oficial da TGR restaurado.';
         feedback.classList.remove('hidden');
       }
-      showToast('Logo padrão da TGR restaurado!', 'info');
+      showToast('Logo padrão restaurado!', 'info');
     };
 
     // =========================================================================
-    // 5. FLUXO LGPD DO MORADOR, FORMULÁRIO, MÁSCARAS, PLACAS E FOTO FACIAL
+    // 6. FLUXO LGPD DO MORADOR, FOTO FACIAL E COMPROVANTE WHATSAPP
     // =========================================================================
     function normalizeText(str) {
-      return String(str || '')
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .toLowerCase()
-        .trim();
+      return String(str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
     }
 
     function digitsOnly(str) {
@@ -1909,11 +1779,7 @@
 
     ['input-tel1', 'input-tel2'].forEach((id) => {
       const el = document.getElementById(id);
-      if (el) {
-        el.addEventListener('input', (e) => {
-          e.target.value = formatPhoneBR(e.target.value);
-        });
-      }
+      if (el) el.addEventListener('input', (e) => { e.target.value = formatPhoneBR(e.target.value); });
     });
 
     function extractTorreApto(unidadeStr) {
@@ -1956,17 +1822,10 @@
         return;
       }
       container.innerHTML = currentPlates
-        .map(
-          (p) => `
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-tgr-navy text-white font-mono text-xs font-bold shadow-sm">
-            ${escapeHtml(p)}
-            <button type="button" onclick="removeVehiclePlate('${escapeHtml(p)}')" class="text-slate-300 hover:text-rose-400">×</button>
-          </span>`
-        )
+        .map((p) => `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-tgr-navy text-white font-mono text-xs font-bold shadow-sm">${escapeHtml(p)}<button type="button" onclick="removeVehiclePlate('${escapeHtml(p)}')" class="text-slate-300 hover:text-rose-400">×</button></span>`)
         .join('');
     }
 
-    // Câmera frontal e Validador de Fundo Neutro
     window.startCamera = async function () {
       try {
         cameraStream = await navigator.mediaDevices.getUserMedia({
@@ -1990,9 +1849,7 @@
         cameraStream = null;
       }
       document.getElementById('photo-camera-state').classList.add('hidden');
-      if (!currentPhotoBase64) {
-        document.getElementById('photo-empty-state').classList.remove('hidden');
-      }
+      if (!currentPhotoBase64) document.getElementById('photo-empty-state').classList.remove('hidden');
     };
 
     window.captureCameraPhoto = function () {
@@ -2024,13 +1881,8 @@
           let w = img.width;
           let h = img.height;
           if (w > maxDim || h > maxDim) {
-            if (w > h) {
-              h = Math.round((h * maxDim) / w);
-              w = maxDim;
-            } else {
-              w = Math.round((w * maxDim) / h);
-              h = maxDim;
-            }
+            if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+            else { w = Math.round((w * maxDim) / h); h = maxDim; }
           }
           canvas.width = w;
           canvas.height = h;
@@ -2050,7 +1902,6 @@
       const h = canvas.height;
       const imgData = ctx.getImageData(0, 0, w, h).data;
 
-      // Analisa a região das bordas (topo e laterais superiores) para checar fundo branco/neutro
       let totalLum = 0;
       let totalSat = 0;
       let count = 0;
@@ -2060,15 +1911,10 @@
           const isEdge = y < h * 0.14 || x < w * 0.16 || x > w * 0.84;
           if (!isEdge) continue;
           const idx = (y * w + x) * 4;
-          const r = imgData[idx];
-          const g = imgData[idx + 1];
-          const b = imgData[idx + 2];
-          const max = Math.max(r, g, b);
-          const min = Math.min(r, g, b);
-          const lum = 0.299 * r + 0.587 * g + 0.114 * b;
-          const sat = max === 0 ? 0 : (max - min) / max;
-          totalLum += lum;
-          totalSat += sat;
+          const r = imgData[idx], g = imgData[idx + 1], b = imgData[idx + 2];
+          const max = Math.max(r, g, b), min = Math.min(r, g, b);
+          totalLum += 0.299 * r + 0.587 * g + 0.114 * b;
+          totalSat += max === 0 ? 0 : (max - min) / max;
           count++;
         }
       }
@@ -2104,7 +1950,6 @@
       document.getElementById('photo-empty-state').classList.remove('hidden');
     };
 
-    // Envio do Formulário do Morador
     document.getElementById('resident-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const torre = document.getElementById('input-torre').value;
@@ -2128,6 +1973,7 @@
       const now = new Date();
       const formattedDate = now.toLocaleString('pt-BR');
       const unidade = `${torre} - Apto ${apto}`;
+      const protocol = `TGR-${String(Date.now()).slice(-6)}`;
 
       const residentObj = {
         id,
@@ -2148,7 +1994,17 @@
 
       await saveResidentToDB(residentObj);
 
-      document.getElementById('modal-protocol').textContent = `TGR-${String(Date.now()).slice(-6)}`;
+      lastSubmittedReceipt = {
+        protocol,
+        formattedDate,
+        unidade,
+        nome,
+        telefone: tel1,
+        veiculo: residentObj.veiculo,
+        statusFoto: currentPhotoStatus,
+      };
+
+      document.getElementById('modal-protocol').textContent = protocol;
       document.getElementById('modal-datetime').textContent = formattedDate;
       document.getElementById('modal-unidade').textContent = unidade;
       document.getElementById('modal-nome').textContent = nome;
@@ -2156,6 +2012,38 @@
       document.getElementById('success-modal').classList.remove('hidden');
       lucide.createIcons();
     });
+
+    window.openResidentWhatsappReceipt = function () {
+      if (!lastSubmittedReceipt) return;
+      const r = lastSubmittedReceipt;
+      const cleanDigits = digitsOnly(r.telefone);
+      const waPhone = cleanDigits.length >= 10 ? (cleanDigits.startsWith('55') ? cleanDigits : `55${cleanDigits}`) : '';
+
+      const text = `✅ *CONFIRMAÇÃO DE ATUALIZAÇÃO CADASTRAL — WONDER MORUMBI*\n\nOlá, *${r.nome}*! Sua atualização cadastral foi concluída com sucesso.\n\n• *Protocolo:* ${r.protocol}\n• *Unidade:* ${r.unidade}\n• *Data/Hora:* ${r.formattedDate}\n• *Veículos:* ${r.veiculo || 'Nenhum informado'}\n• *Foto Facial:* ${r.statusFoto}\n\nSeus dados e sua foto facial serão analisados pela equipe técnica da *TGR Sistemas* para ativação no controle de acesso.`;
+
+      const url = waPhone
+        ? `https://wa.me/${waPhone}?text=${encodeURIComponent(text)}`
+        : `https://wa.me/?text=${encodeURIComponent(text)}`;
+      window.open(url, '_blank');
+    };
+
+    window.sendAdminResidentWhatsapp = function (id) {
+      const r = residents.find((x) => x.id === id);
+      if (!r) return;
+      const cleanDigits = digitsOnly(r.telefone);
+      if (cleanDigits.length < 10) {
+        showToast('Morador sem número de celular válido cadastrado.', 'warning');
+        return;
+      }
+      const waPhone = cleanDigits.startsWith('55') ? cleanDigits : `55${cleanDigits}`;
+      const siteUrl = getEffectivePublicUrl() || 'https://thiagotgrsistemasapp-collab.github.io/cadastro-wonder-morumbi/';
+
+      const msg = r.atualizado
+        ? `Olá, *${r.nome}* (${r.unidade})! 👋\n\nA equipe da *TGR Sistemas* confirma o recebimento da sua atualização cadastral do *Condomínio Wonder Morumbi*. Seus dados e sua foto facial já estão em análise para liberação no sistema de acesso.`
+        : `Olá, *${r.nome}* (${r.unidade})! 👋\n\nAqui é da *TGR Sistemas* (Segurança Eletrônica do *Condomínio Wonder Morumbi*). Identificamos que seu cadastro e foto facial ainda estão pendentes de atualização.\n\nAcesse o link rápido abaixo pelo celular para concluir em menos de 2 minutos:\n👉 ${siteUrl}`;
+
+      window.open(`https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`, '_blank');
+    };
 
     window.closeSuccessModal = function () {
       document.getElementById('success-modal').classList.add('hidden');
@@ -2216,9 +2104,7 @@
       document.getElementById('input-tel1').value = formatPhoneBR(r.telefone || '');
       document.getElementById('input-tel2').value = formatPhoneBR(r.telefone2 || '');
 
-      currentPlates = r.veiculo
-        ? r.veiculo.split(',').map((p) => p.trim().toUpperCase()).filter(Boolean)
-        : [];
+      currentPlates = r.veiculo ? r.veiculo.split(',').map((p) => p.trim().toUpperCase()).filter(Boolean) : [];
       renderVehicleChips();
 
       if (r.fotoFacial) {
@@ -2266,7 +2152,7 @@
     };
 
     // =========================================================================
-    // 6. IMPORTAÇÃO EXCEL (.xls/.xlsx/.csv) + BACKUP & RESTAURAÇÃO JSON
+    // 7. IMPORTAÇÃO EXCEL (.xls/.xlsx/.csv) + BACKUP JSON
     // =========================================================================
     window.handleExcelImport = function (event) {
       const file = event.target.files[0];
@@ -2288,15 +2174,13 @@
         try {
           const data = new Uint8Array(e.target.result);
           const workbook = XLSX.read(data, { type: 'array' });
-
-          const sheetName =
-            workbook.SheetNames.find((n) => normalizeText(n).includes('usuario')) || workbook.SheetNames[0];
+          const sheetName = workbook.SheetNames.find((n) => normalizeText(n).includes('usuario')) || workbook.SheetNames[0];
           const worksheet = workbook.Sheets[sheetName];
           const rows = XLSX.utils.sheet_to_json(worksheet, { defval: '' });
 
           if (!rows || rows.length === 0) {
             progressBox.classList.add('hidden');
-            showToast('A planilha está vazia ou não possui linhas válidas.', 'warning');
+            showToast('A planilha está vazia.', 'warning');
             return;
           }
 
@@ -2306,9 +2190,7 @@
           for (let i = 0; i < rows.length; i++) {
             const row = rows[i];
             const colMap = {};
-            for (const key of Object.keys(row)) {
-              colMap[normalizeText(key)] = String(row[key] ?? '').trim();
-            }
+            for (const key of Object.keys(row)) colMap[normalizeText(key)] = String(row[key] ?? '').trim();
 
             const getVal = (aliases) => {
               for (const a of aliases) {
@@ -2343,67 +2225,39 @@
             });
           }
 
-          if (parsedDocs.length === 0) {
-            progressBox.classList.add('hidden');
-            showToast('Nenhuma coluna de Unidade ou Nome reconhecida.', 'error');
-            return;
-          }
-
-          // 1. Salva IMEDIATAMENTE no IndexedDB (persistência garantida no F5)
-          progressText.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 text-tgr-cyan animate-spin"></i> Salvando ${parsedDocs.length} moradores no banco local...`;
-          progressPct.textContent = '50%';
-          progressBar.style.width = '50%';
-          lucide.createIcons();
-
           await idbBulkPutResidents(parsedDocs);
           residents = [...parsedDocs, ...residents];
           updateKPIs();
           renderTable();
 
-          // 2. Sincroniza em lotes de 200 com o Supabase
-          if (supabaseClient) {
+          if (sb) {
             const CHUNK_SIZE = 200;
             const totalChunks = Math.ceil(parsedDocs.length / CHUNK_SIZE);
             for (let c = 0; c < totalChunks; c++) {
               const start = c * CHUNK_SIZE;
-              const chunkRows = parsedDocs.slice(start, start + CHUNK_SIZE).map(toSupabaseRow);
-
-              const pct = 50 + Math.round(((c + 1) / totalChunks) * 50);
+              const chunk = parsedDocs.slice(start, start + CHUNK_SIZE).map(toDbRow);
+              const pct = 20 + Math.round(((c + 1) / totalChunks) * 80);
               progressText.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 text-tgr-cyan animate-spin"></i> Enviando para o Supabase (lote ${c + 1}/${totalChunks})...`;
               progressPct.textContent = `${pct}%`;
               progressBar.style.width = `${pct}%`;
               lucide.createIcons();
 
-              try {
-                const { error } = await supabaseClient.from('moradores').upsert(chunkRows);
-                if (error) throw error;
-                useCloud = true;
-              } catch (cloudErr) {
-                console.warn('Lote Supabase falhou (dados já salvos localmente):', cloudErr);
-              }
+              const { error } = await sb.from('moradores').upsert(chunk, { onConflict: 'id' });
+              if (error) throw error;
             }
-            if (useCloud) updateStorageBadge('cloud', 'Sincronizado na Nuvem (Supabase)');
           }
 
           progressBar.style.width = '100%';
           progressPct.textContent = '100%';
-          progressText.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4 text-tgr-emerald"></i> ${parsedDocs.length} moradores importados e salvos com sucesso!`;
+          progressText.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4 text-tgr-emerald"></i> ${parsedDocs.length} moradores importados e sincronizados!`;
           lucide.createIcons();
-          showToast(`${parsedDocs.length} moradores importados e salvos com sucesso!`, 'success');
-
+          showToast(`${parsedDocs.length} moradores importados com sucesso!`, 'success');
           setTimeout(() => progressBox.classList.add('hidden'), 4500);
         } catch (err) {
-          console.error('Erro na importação Excel:', err);
           progressBox.classList.add('hidden');
-          showToast('Erro ao importar planilha: ' + (err.message || 'verifique o formato.'), 'error');
+          showToast('Erro ao importar planilha: ' + (err.message || ''), 'error');
         }
       };
-
-      reader.onerror = () => {
-        progressBox.classList.add('hidden');
-        showToast('Não foi possível ler o arquivo selecionado.', 'error');
-      };
-
       reader.readAsArrayBuffer(file);
       event.target.value = '';
     };
@@ -2426,18 +2280,13 @@
       const ws = XLSX.utils.json_to_sheet(exportData);
       const wb = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(wb, ws, 'Usuários');
-      const dateTag = new Date().toISOString().slice(0, 10);
-      const fileName = `TGR_Wonder_Morumbi_${dateTag}.${format}`;
+      const fileName = `TGR_Wonder_Morumbi_${new Date().toISOString().slice(0, 10)}.${format}`;
       XLSX.writeFile(wb, fileName, { bookType: format });
       showToast(`Exportado: ${fileName}`, 'success');
     };
 
     window.exportBackupJSON = function () {
-      const payload = {
-        exportedAt: new Date().toISOString(),
-        appConfig,
-        residents,
-      };
+      const payload = { exportedAt: new Date().toISOString(), appConfig, residents };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -2447,7 +2296,7 @@
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast('Backup JSON baixado com sucesso!', 'success');
+      showToast('Backup JSON baixado!', 'success');
     };
 
     window.handleRestoreBackupJSON = function (event) {
@@ -2460,7 +2309,9 @@
           if (parsed.appConfig) {
             appConfig = { ...appConfig, ...parsed.appConfig };
             currentPin = appConfig.pin || '1234';
-            await saveBrandingLocalFirst();
+            await saveConfigKeyToSupabase('pin', currentPin);
+            await saveConfigKeyToSupabase('customLogo', appConfig.customLogo);
+            await saveConfigKeyToSupabase('publicUrl', appConfig.publicUrl);
             renderLogos();
             updatePinStatusUI();
             syncShareLinkInput();
@@ -2469,6 +2320,11 @@
             await idbClearResidents();
             await idbBulkPutResidents(parsed.residents);
             residents = parsed.residents;
+            if (sb) {
+              for (let i = 0; i < residents.length; i += 200) {
+                await sb.from('moradores').upsert(residents.slice(i, i + 200).map(toDbRow), { onConflict: 'id' });
+              }
+            }
             updateKPIs();
             renderTable();
           }
@@ -2482,63 +2338,44 @@
     };
 
     // =========================================================================
-    // 7. LIMPAR BASE DE DADOS
+    // 8. LIMPAR BASE, GESTÃO E TABELA
     // =========================================================================
-    window.openClearDbModal = function () {
-      document.getElementById('clear-db-modal').classList.remove('hidden');
-    };
-
-    window.closeClearDbModal = function () {
-      document.getElementById('clear-db-modal').classList.add('hidden');
-    };
+    window.openClearDbModal = function () { document.getElementById('clear-db-modal').classList.remove('hidden'); };
+    window.closeClearDbModal = function () { document.getElementById('clear-db-modal').classList.add('hidden'); };
 
     window.confirmClearDatabase = async function () {
       const btn = document.getElementById('btn-confirm-clear-db');
       btn.disabled = true;
       btn.textContent = 'Limpando...';
-
       try {
         await idbClearResidents();
-        if (supabaseClient) {
-          const { error } = await supabaseClient.from('moradores').delete().neq('id', '');
-          if (error) console.warn('Erro ao limpar tabela moradores no Supabase:', error);
-        }
+        if (sb) await sb.from('moradores').delete().neq('id', '');
         residents = [];
         updateKPIs();
         renderTable();
         closeClearDbModal();
-        showToast('Base de moradores limpa com sucesso.', 'info');
+        showToast('Base limpa com sucesso.', 'info');
       } catch (err) {
-        showToast('Erro ao limpar base de dados.', 'error');
+        showToast('Erro ao limpar base.', 'error');
       } finally {
         btn.disabled = false;
         btn.textContent = 'Sim, Limpar';
       }
     };
 
-    // =========================================================================
-    // 8. GESTÃO: PIN, ABAS, KPIS, TABELA PAGINADA E FICHA DO MORADOR
-    // =========================================================================
     window.goHomeResident = function () {
-      if (!document.getElementById('view-admin').classList.contains('hidden')) {
-        exitAdminPanel();
-      }
+      if (!document.getElementById('view-admin').classList.contains('hidden')) exitAdminPanel();
     };
 
     window.openAdminFlow = function () {
-      if (isAdminAuthenticated) {
-        enterAdminPanel();
-        return;
-      }
+      if (isAdminAuthenticated) { enterAdminPanel(); return; }
       document.getElementById('pin-input').value = '';
       document.getElementById('pin-error').classList.add('hidden');
       document.getElementById('pin-modal').classList.remove('hidden');
       setTimeout(() => document.getElementById('pin-input').focus(), 100);
     };
 
-    window.closePinModal = function () {
-      document.getElementById('pin-modal').classList.add('hidden');
-    };
+    window.closePinModal = function () { document.getElementById('pin-modal').classList.add('hidden'); };
 
     document.getElementById('pin-form').addEventListener('submit', (e) => {
       e.preventDefault();
@@ -2558,21 +2395,28 @@
       const newPin = input.value.trim();
 
       if (newPin.length < 4 || newPin.length > 8) {
-        showToast('O PIN deve ter entre 4 e 8 caracteres/dígitos.', 'warning');
+        showToast('O PIN deve ter entre 4 e 8 dígitos.', 'warning');
         return;
       }
 
       currentPin = newPin;
       appConfig.pin = newPin;
-      await saveBrandingLocalFirst();
+      await saveConfigKeyToSupabase('pin', newPin);
       updatePinStatusUI();
       input.value = '';
 
       if (feedback) {
-        feedback.textContent = '✅ PIN salvo com sucesso! Use o novo PIN no próximo acesso.';
+        feedback.textContent = '✅ PIN salvo com sucesso no Supabase!';
         feedback.classList.remove('hidden');
       }
-      showToast('PIN de gestão salvo permanentemente!', 'success');
+      showToast('PIN salvo com sucesso!', 'success');
+    };
+
+    window.saveWhatsappWebhook = async function () {
+      const val = document.getElementById('config-whatsapp-webhook').value.trim();
+      appConfig.whatsappWebhook = val;
+      await saveConfigKeyToSupabase('whatsappWebhook', val);
+      showToast(val ? 'Webhook WhatsApp salvo!' : 'Webhook removido.', 'success');
     };
 
     function enterAdminPanel() {
@@ -2612,10 +2456,7 @@
         }
       });
       if (tab === 'divulgar') generateQRCode();
-      if (tab === 'config') {
-        renderLogos();
-        updatePinStatusUI();
-      }
+      if (tab === 'config') { renderLogos(); updatePinStatusUI(); }
       lucide.createIcons();
     };
 
@@ -2633,15 +2474,8 @@
       document.getElementById('kpi-pendentes').textContent = pendentes;
     }
 
-    window.resetPageAndRender = function () {
-      currentPage = 1;
-      renderTable();
-    };
-
-    window.changePage = function (delta) {
-      currentPage += delta;
-      renderTable();
-    };
+    window.resetPageAndRender = function () { currentPage = 1; renderTable(); };
+    window.changePage = function (delta) { currentPage += delta; renderTable(); };
 
     window.renderTable = function () {
       const query = normalizeText(document.getElementById('panel-search')?.value || '');
@@ -2685,7 +2519,6 @@
       }
 
       emptyState.classList.add('hidden');
-
       const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
       if (currentPage > totalPages) currentPage = totalPages;
       if (currentPage < 1) currentPage = 1;
@@ -2705,13 +2538,7 @@
 
       tbody.innerHTML = pageItems
         .map((r) => {
-          const initials = (r.nome || '?')
-            .split(' ')
-            .filter(Boolean)
-            .slice(0, 2)
-            .map((n) => n[0].toUpperCase())
-            .join('');
-
+          const initials = (r.nome || '?').split(' ').filter(Boolean).slice(0, 2).map((n) => n[0].toUpperCase()).join('');
           const avatarHtml = r.fotoFacial
             ? `<img src="${r.fotoFacial}" alt="${escapeHtml(r.nome)}" class="w-10 h-10 rounded-full object-cover border-2 ${r.statusFoto === 'Aprovada' ? 'border-tgr-emerald' : 'border-amber-400'} shadow-sm" />`
             : `<div class="w-10 h-10 rounded-full bg-tgr-navy/10 text-tgr-navy font-bold text-xs flex items-center justify-center border border-slate-200">${initials}</div>`;
@@ -2745,13 +2572,16 @@
               <td class="py-3 px-4 whitespace-nowrap">${statusBadge}</td>
               <td class="py-3 px-4 whitespace-nowrap text-right">
                 <div class="inline-flex items-center gap-1.5">
+                  <button type="button" onclick="sendAdminResidentWhatsapp('${r.id}')" title="Enviar WhatsApp" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-semibold transition inline-flex items-center gap-1">
+                    <i data-lucide="message-circle" class="w-3.5 h-3.5 text-tgr-emerald"></i>WhatsApp
+                  </button>
                   <button type="button" onclick="openDetailModal('${r.id}')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-tgr-navy text-xs font-semibold transition">
                     Ver
                   </button>
                   ${
                     r.fotoFacial
-                      ? `<button type="button" onclick="downloadResidentPhoto('${r.id}')" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-semibold transition">
-                          <i data-lucide="download" class="w-3.5 h-3.5 text-tgr-emerald"></i>Foto
+                      ? `<button type="button" onclick="downloadResidentPhoto('${r.id}')" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-tgr-navy text-xs font-semibold transition">
+                          <i data-lucide="download" class="w-3.5 h-3.5 text-tgr-cyan"></i>Foto
                         </button>`
                       : ''
                   }
@@ -2789,33 +2619,29 @@
           <div><span class="text-slate-400 block">Status Foto</span><strong class="text-slate-800">${escapeHtml(r.fotoFacial ? r.statusFoto : 'Pendente')}</strong></div>
           <div><span class="text-slate-400 block">Atualizado em</span><strong class="text-slate-800">${escapeHtml(r.atualizadoEm || 'Pendente')}</strong></div>
         </div>
-        ${
-          r.fotoFacial
-            ? `<button type="button" onclick="downloadResidentPhoto('${r.id}')" class="w-full py-2.5 rounded-xl bg-tgr-emerald hover:bg-emerald-600 text-white text-sm font-bold flex items-center justify-center gap-2">
-                <i data-lucide="download" class="w-4 h-4"></i> Baixar Foto Facial Renomeada
-              </button>`
-            : ''
-        }
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <button type="button" onclick="sendAdminResidentWhatsapp('${r.id}')" class="w-full py-2.5 rounded-xl bg-tgr-emerald hover:bg-emerald-600 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2">
+            <i data-lucide="message-circle" class="w-4 h-4"></i> Enviar Aviso WhatsApp
+          </button>
+          ${
+            r.fotoFacial
+              ? `<button type="button" onclick="downloadResidentPhoto('${r.id}')" class="w-full py-2.5 rounded-xl bg-tgr-navy hover:bg-tgr-navyLight text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2">
+                  <i data-lucide="download" class="w-4 h-4 text-tgr-cyan"></i> Baixar Foto Facial
+                </button>`
+              : ''
+          }
+        </div>
       `;
       document.getElementById('detail-modal').classList.remove('hidden');
       lucide.createIcons();
     };
 
-    window.closeDetailModal = function () {
-      document.getElementById('detail-modal').classList.add('hidden');
-    };
+    window.closeDetailModal = function () { document.getElementById('detail-modal').classList.add('hidden'); };
 
     window.downloadResidentPhoto = function (id) {
       const r = residents.find((item) => item.id === id);
       if (!r || !r.fotoFacial) return;
-
-      const clean = (str) =>
-        (str || '')
-          .normalize('NFD')
-          .replace(/[\u0300-\u036f]/g, '')
-          .replace(/[^a-zA-Z0-9]+/g, '_')
-          .replace(/^_|_$/g, '');
-
+      const clean = (str) => (str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_|_$/g, '');
       const fileName = `${clean(r.unidade)}_${clean(r.nome)}.jpg`;
       const link = document.createElement('a');
       link.href = r.fotoFacial;
@@ -2827,19 +2653,21 @@
     };
 
     // =========================================================================
-    // 9. DIVULGAR: LINK PÚBLICO (HTTPS), WHATSAPP, QR CODE E CARTAZ A4
+    // 9. DIVULGAR: LINK PÚBLICO, WHATSAPP, QR CODE E CARTAZ A4
     // =========================================================================
+    function isLocalEnvironment() {
+      const proto = window.location.protocol;
+      const host = window.location.hostname;
+      return proto === 'file:' || host === 'localhost' || host === '127.0.0.1';
+    }
+
     function isValidPublicHttpsUrl(url) {
       return /^https?:\/\/(?!localhost|127\.0\.0\.1)[^\s]+/i.test(String(url || '').trim());
     }
 
     function getEffectivePublicUrl() {
-      if (isValidPublicHttpsUrl(appConfig.publicUrl)) {
-        return appConfig.publicUrl.trim();
-      }
-      if (!isLocalEnvironment() && isValidPublicHttpsUrl(window.location.href)) {
-        return window.location.href;
-      }
+      if (isValidPublicHttpsUrl(appConfig.publicUrl)) return appConfig.publicUrl.trim();
+      if (!isLocalEnvironment() && isValidPublicHttpsUrl(window.location.href)) return window.location.href;
       return '';
     }
 
@@ -2848,31 +2676,24 @@
       const warnBox = document.getElementById('local-file-warning');
       if (!input) return;
 
-      if (appConfig.publicUrl) {
-        input.value = appConfig.publicUrl;
-      } else if (!isLocalEnvironment()) {
-        input.value = window.location.href;
-      } else {
-        input.value = '';
-      }
+      if (appConfig.publicUrl) input.value = appConfig.publicUrl;
+      else if (!isLocalEnvironment()) input.value = window.location.href;
+      else input.value = '';
 
       if (warnBox) {
-        if (isLocalEnvironment() && !isValidPublicHttpsUrl(appConfig.publicUrl)) {
-          warnBox.classList.remove('hidden');
-        } else {
-          warnBox.classList.add('hidden');
-        }
+        if (isLocalEnvironment() && !isValidPublicHttpsUrl(appConfig.publicUrl)) warnBox.classList.remove('hidden');
+        else warnBox.classList.add('hidden');
       }
     }
 
     window.savePublicLinkAndUpdateQR = async function () {
       const raw = document.getElementById('share-link-input').value.trim();
       if (!isValidPublicHttpsUrl(raw)) {
-        showToast('Digite um link público válido começando com https:// (não use file:/// ou localhost).', 'error');
+        showToast('Digite um link público válido começando com https://', 'error');
         return;
       }
       appConfig.publicUrl = raw;
-      await saveBrandingLocalFirst();
+      await saveConfigKeyToSupabase('publicUrl', raw);
       syncShareLinkInput();
       generateQRCode();
       showToast('Link Público salvo e QR Code atualizado!', 'success');
@@ -2886,7 +2707,7 @@
       const posterQr = document.getElementById('poster-qrcode-container');
 
       const displayUrl = url || '[INSIRA SEU LINK HTTPS:// AQUI]';
-      const msg = `Olá, moradores do *Condomínio Wonder Morumbi* (Torres VIEW, BREEZE e PARK)! 🏢\n\nA *TGR Sistema de Segurança Eletrônica* está realizando a atualização cadastral e da *foto facial*.\n\nAcesse o link seguro abaixo pelo celular (cada morador vê apenas os seus próprios dados):\n👉 ${displayUrl}\n\n*Dica:* Tire a foto facial de frente, sem óculos escuros/boné e com fundo branco ou parede lisa clara.`;
+      const msg = `Olá, moradores do *Condomínio Wonder Morumbi* (Torres VIEW, BREEZE e PARK)! 🏢\n\nA *TGR Sistemas* está realizando a atualização cadastral e da *foto facial*.\n\nAcesse o link seguro abaixo pelo celular (cada morador vê apenas os seus próprios dados):\n👉 ${displayUrl}\n\n*Dica:* Tire a foto facial de frente, sem óculos escuros/boné e com fundo branco ou parede lisa clara.`;
       document.getElementById('whatsapp-preview-text').textContent = msg;
 
       qrContainer.innerHTML = '';
@@ -2916,10 +2737,7 @@
 
     window.copyShareLink = function () {
       const url = getEffectivePublicUrl();
-      if (!url) {
-        showToast('Salve primeiro um link público https:// válido.', 'warning');
-        return;
-      }
+      if (!url) { showToast('Salve primeiro um link público https:// válido.', 'warning'); return; }
       const input = document.getElementById('share-link-input');
       input.value = url;
       input.select();
@@ -2933,19 +2751,13 @@
     };
 
     window.sendToWhatsApp = function () {
-      if (!getEffectivePublicUrl()) {
-        showToast('Salve primeiro o Link Público (https://) antes de enviar no WhatsApp.', 'warning');
-        return;
-      }
+      if (!getEffectivePublicUrl()) { showToast('Salve primeiro o Link Público (https://).', 'warning'); return; }
       const text = document.getElementById('whatsapp-preview-text').textContent;
       window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
     };
 
     window.downloadQRCodePNG = function () {
-      if (!getEffectivePublicUrl()) {
-        showToast('Salve primeiro o Link Público (https://) para gerar o QR Code.', 'warning');
-        return;
-      }
+      if (!getEffectivePublicUrl()) { showToast('Salve primeiro o Link Público (https://).', 'warning'); return; }
       const canvas = document.querySelector('#qrcode-container canvas');
       if (!canvas) return;
       const link = document.createElement('a');
@@ -2958,24 +2770,13 @@
     };
 
     window.printPosterA4 = function () {
-      if (!getEffectivePublicUrl()) {
-        showToast('Salve primeiro o Link Público (https://) antes de imprimir o cartaz.', 'warning');
-        return;
-      }
+      if (!getEffectivePublicUrl()) { showToast('Salve primeiro o Link Público (https://).', 'warning'); return; }
       generateQRCode();
       setTimeout(() => window.print(), 200);
     };
 
-    // =========================================================================
-    // 10. UTILITÁRIOS E INICIALIZAÇÃO
-    // =========================================================================
     function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
     }
 
     function showToast(message, type = 'info') {
@@ -2995,7 +2796,7 @@
     window.addEventListener('DOMContentLoaded', async () => {
       renderVehicleChips();
       lucide.createIcons();
-      await loadLocalStateImmediately();
+      await loadLocalFirst();
       await refreshFromSupabase(false);
     });
   </script>
