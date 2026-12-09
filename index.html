@@ -138,7 +138,7 @@
         <div class="flex items-center gap-2 shrink-0">
           <div id="header-sync-pill" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white/10 text-[11px] font-semibold text-slate-200 border border-white/10">
             <span class="w-2 h-2 rounded-full bg-tgr-emerald"></span>
-            <span>Ambiente Seguro</span>
+            <span>Banco TGR Sistemas</span>
           </div>
 
           <button
@@ -193,7 +193,7 @@
           </div>
           <div id="cloud-status-badge" class="self-start sm:self-center inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 text-xs font-medium text-slate-200 border border-white/10 shrink-0">
             <span class="w-2 h-2 rounded-full bg-tgr-emerald"></span>
-            Conexão Criptografada
+            Sincronizado ao banco TGR Sistemas
           </div>
         </div>
       </div>
@@ -547,7 +547,7 @@
                     Filhos / Dependentes <span class="text-xs font-normal text-slate-400">(Menores de 18 anos)</span>
                   </h2>
                   <p class="text-xs text-slate-500 mt-0.5">
-                    Cadastre os menores residentes na unidade para controle de acesso e identificação.
+                    Adicione, exclua ou tire foto na hora para os dependentes menores da unidade.
                   </p>
                 </div>
                 <button
@@ -770,7 +770,7 @@
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div>
               <h3 class="text-base sm:text-lg font-display font-bold text-tgr-navy">Importação &amp; Exportação Excel</h3>
-              <p class="text-xs text-slate-500">Sincronizado com Supabase • Suporta planilhas .xls, .xlsx e .csv</p>
+              <p class="text-xs text-slate-500">Sincronizado ao banco TGR Sistemas • Suporta planilhas .xls, .xlsx e .csv</p>
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
@@ -1078,7 +1078,7 @@
               Logo Personalizado (TGR)
             </h3>
             <p class="text-xs text-slate-500 mt-1">
-              Envie seu logo (PNG, JPG ou WEBP). O sistema redimensiona automaticamente e salva no Supabase.
+              Envie seu logo (PNG, JPG ou WEBP). O sistema redimensiona automaticamente e salva no banco TGR Sistemas.
             </p>
           </div>
 
@@ -1121,7 +1121,7 @@
                 PIN padrão (1234)
               </span>
             </div>
-            <p class="text-xs text-slate-500">Altere o PIN abaixo para maior segurança. Ele fica salvo no Supabase.</p>
+            <p class="text-xs text-slate-500">Altere o PIN abaixo para maior segurança. Ele fica salvo no banco TGR Sistemas.</p>
             <form id="config-pin-form" class="flex gap-2" onsubmit="saveNewPin(event)">
               <input
                 id="config-new-pin"
@@ -1172,7 +1172,7 @@
               Zona de Manutenção
             </h3>
             <p class="text-xs text-slate-500">
-              Precisa reimportar uma planilha limpa? Você pode apagar todos os registros atuais do Supabase.
+              Precisa reimportar uma planilha limpa? Você pode apagar todos os registros atuais do banco TGR Sistemas.
             </p>
             <button
               type="button"
@@ -1188,6 +1188,51 @@
 
     </section>
   </main>
+
+  <!-- ==================== MODAL DE CÂMERA PARA DEPENDENTE ==================== -->
+  <div id="dep-camera-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-tgr-navy/80 backdrop-blur-sm no-print">
+    <div class="bg-white rounded-3xl max-w-xs w-full p-5 shadow-2xl animate-fade-in border border-slate-200 space-y-3">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+        <h3 class="text-sm font-display font-bold text-tgr-navy flex items-center gap-1.5">
+          <i data-lucide="camera" class="w-4 h-4 text-tgr-cyan"></i>
+          Foto do Dependente
+        </h3>
+        <button type="button" onclick="closeDepCameraModal()" class="p-1 rounded-lg hover:bg-slate-100 text-slate-500">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="relative w-full aspect-[3/4] rounded-2xl overflow-hidden bg-slate-900 shadow-inner">
+        <video id="dep-camera-video" autoplay playsinline muted class="w-full h-full object-cover scale-x-[-1]"></video>
+        <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+          <div class="w-[66%] h-[62%] rounded-[50%] border-2 border-dashed border-tgr-cyan face-guide-oval"></div>
+        </div>
+        <div class="absolute bottom-2.5 inset-x-0 text-center pointer-events-none">
+          <span class="px-2.5 py-1 rounded-full bg-tgr-navy/85 text-white text-[10px] font-medium">
+            Enquadre o rosto no oval
+          </span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 pt-1">
+        <button
+          type="button"
+          onclick="captureDepCameraPhoto()"
+          class="flex-1 py-2.5 px-3 bg-tgr-emerald hover:bg-emerald-600 text-white text-xs sm:text-sm font-bold rounded-xl shadow-sm transition flex items-center justify-center gap-1.5"
+        >
+          <i data-lucide="aperture" class="w-4 h-4"></i>
+          Tirar Foto
+        </button>
+        <button
+          type="button"
+          onclick="closeDepCameraModal()"
+          class="py-2.5 px-3 bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs sm:text-sm font-semibold rounded-xl transition"
+        >
+          Cancelar
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- ==================== ÁREA OCULTA PARA IMPRESSÃO DO CARTAZ A4 ==================== -->
   <div id="print-poster-area" class="hidden">
@@ -1269,7 +1314,7 @@
       </div>
       <div>
         <h3 class="text-lg font-display font-bold text-tgr-navy">Limpar Base de Dados?</h3>
-        <p class="text-xs text-slate-500 mt-1">Esta ação removerá todos os moradores cadastrados no Supabase. Recomenda-se exportar o Excel antes.</p>
+        <p class="text-xs text-slate-500 mt-1">Esta ação removerá todos os moradores cadastrados no banco TGR Sistemas. Recomenda-se exportar o Excel antes.</p>
       </div>
       <div class="grid grid-cols-2 gap-2.5">
         <button type="button" onclick="closeClearDbModal()" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold">
@@ -1352,7 +1397,7 @@
     </div>
   </footer>
 
-  <!-- ==================== SCRIPT PRINCIPAL (SUPABASE + LOCAL-FIRST) ==================== -->
+  <!-- ==================== SCRIPT PRINCIPAL (BANCO TGR SISTEMAS + LOCAL-FIRST) ==================== -->
   <script>
     const SUPABASE_URL = 'https://oujnukhvssjoanmvsjlu.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_2CjozbjNwh8j_tHL8rJc8Q_YOVJIdS8';
@@ -1363,7 +1408,7 @@
         sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
       }
     } catch (e) {
-      console.warn('Erro ao inicializar Supabase:', e);
+      console.warn('Erro ao inicializar conexão com o banco TGR Sistemas:', e);
     }
 
     function getOfficialTgrLogoSVG(scale = 'header') {
@@ -1516,6 +1561,9 @@
     let currentPhotoStatus = 'Pendente';
     let cameraStream = null;
 
+    let activeDepCameraId = null;
+    let depCameraStream = null;
+
     function parseDependentsJson(raw) {
       if (Array.isArray(raw)) return raw;
       if (!raw) return [];
@@ -1635,7 +1683,7 @@
           updatePinStatusUI();
           syncShareLinkInput();
         }
-        updateStorageBadge('cloud', 'Sincronizado na Nuvem (Supabase)');
+        updateStorageBadge('cloud', 'Sincronizado ao banco TGR Sistemas');
       } catch (e) {
         updateStorageBadge('local', 'Conexão Local');
       }
@@ -1663,7 +1711,7 @@
       }
 
       try {
-        updateStorageBadge('saving', 'Sincronizando...');
+        updateStorageBadge('saving', 'Sincronizando ao banco TGR Sistemas...');
         await loadConfigOnlyFromSupabase();
 
         let allCloudRows = [];
@@ -1691,10 +1739,10 @@
         updateKPIs();
         renderTable();
 
-        updateStorageBadge('cloud', 'Sincronizado na Nuvem (Supabase)');
-        if (manual) showToast('Dados atualizados do Supabase!', 'success');
+        updateStorageBadge('cloud', 'Sincronizado ao banco TGR Sistemas');
+        if (manual) showToast('Sincronizado ao banco TGR Sistemas!', 'success');
       } catch (err) {
-        console.warn('Erro ao sincronizar com Supabase:', err);
+        console.warn('Erro ao sincronizar ao banco TGR Sistemas:', err);
         const localList = await idbGetAllResidents();
         if (localList.length > 0) {
           residents = localList;
@@ -1702,7 +1750,7 @@
           renderTable();
         }
         updateStorageBadge('local', 'Salvo localmente (offline)');
-        if (manual) showToast('Não foi possível conectar ao Supabase agora.', 'warning');
+        if (manual) showToast('Não foi possível conectar ao banco TGR Sistemas agora.', 'warning');
       }
     };
 
@@ -1723,14 +1771,14 @@
       try {
         const { error } = await sb.from('config').upsert({ key, value: value || '' }, { onConflict: 'key' });
         if (error) throw error;
-        updateStorageBadge('cloud', 'Sincronizado na Nuvem (Supabase)');
+        updateStorageBadge('cloud', 'Sincronizado ao banco TGR Sistemas');
       } catch (e) {
-        console.warn('Erro ao salvar config no Supabase:', e);
+        console.warn('Erro ao salvar config no banco TGR Sistemas:', e);
       }
     }
 
     async function saveResidentToDB(residentObj) {
-      updateStorageBadge('saving', 'Salvando com criptografia...');
+      updateStorageBadge('saving', 'Sincronizando ao banco TGR Sistemas...');
       await idbPutResident(residentObj);
 
       const idx = residents.findIndex((r) => r.id === residentObj.id);
@@ -1746,9 +1794,9 @@
         try {
           const { error } = await sb.from('moradores').upsert(toDbRow(residentObj), { onConflict: 'id' });
           if (error) throw error;
-          updateStorageBadge('cloud', 'Salvo na Plataforma TGR');
+          updateStorageBadge('cloud', 'Sincronizado ao banco TGR Sistemas');
         } catch (e) {
-          console.warn('Erro ao gravar morador no Supabase:', e);
+          console.warn('Erro ao gravar morador no banco TGR Sistemas:', e);
           updateStorageBadge('local', 'Salvo localmente');
         }
       }
@@ -1855,7 +1903,7 @@
             await saveConfigKeyToSupabase('customLogo', dataUrl);
 
             if (feedback) {
-              feedback.textContent = '✅ Logo salvo com sucesso no Supabase!';
+              feedback.textContent = '✅ Logo salvo com sucesso ao banco TGR Sistemas!';
               feedback.classList.remove('hidden');
             }
             showToast('Logo salvo com sucesso!', 'success');
@@ -1883,6 +1931,9 @@
       showToast('Logo padrão restaurado!', 'info');
     };
 
+    // =========================================================================
+    // DEPENDENTES (ADICIONAR, EXCLUIR, TIRAR FOTO NA CÂMERA OU GALERIA)
+    // =========================================================================
     window.addDependentRow = function (prefill = null) {
       const dep = prefill || {
         id: `dep-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
@@ -1903,6 +1954,58 @@
     window.updateDependentField = function (id, field, value) {
       const dep = currentDependents.find((d) => d.id === id);
       if (dep) dep[field] = value;
+    };
+
+    window.openDepCameraModal = async function (id) {
+      activeDepCameraId = id;
+      document.getElementById('dep-camera-modal').classList.remove('hidden');
+      lucide.createIcons();
+
+      try {
+        depCameraStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 854 } },
+          audio: false,
+        });
+        const video = document.getElementById('dep-camera-video');
+        video.srcObject = depCameraStream;
+      } catch (err) {
+        closeDepCameraModal();
+        showToast('Não foi possível acessar a câmera. Use o botão "Galeria".', 'warning');
+      }
+    };
+
+    window.closeDepCameraModal = function () {
+      if (depCameraStream) {
+        depCameraStream.getTracks().forEach((t) => t.stop());
+        depCameraStream = null;
+      }
+      activeDepCameraId = null;
+      document.getElementById('dep-camera-modal').classList.add('hidden');
+    };
+
+    window.captureDepCameraPhoto = function () {
+      const video = document.getElementById('dep-camera-video');
+      const canvas = document.getElementById('hidden-photo-canvas');
+      const w = 360;
+      const h = 480;
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.translate(w, 0);
+      ctx.scale(-1, 1);
+      ctx.drawImage(video, 0, 0, w, h);
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+
+      const compressedBase64 = canvas.toDataURL('image/jpeg', 0.72);
+      const depId = activeDepCameraId;
+      closeDepCameraModal();
+
+      const dep = currentDependents.find((d) => d.id === depId);
+      if (dep) {
+        dep.fotoFacial = compressedBase64;
+        renderDependentsList();
+        showToast('Foto do dependente capturada com sucesso!', 'success');
+      }
     };
 
     window.handleDependentPhotoUpload = function (id, event) {
@@ -1970,10 +2073,10 @@
               <button
                 type="button"
                 onclick="removeDependentRow('${dep.id}')"
-                class="inline-flex items-center gap-1 text-xs font-semibold text-rose-600 hover:text-rose-700 px-2 py-1 rounded-lg hover:bg-rose-50 transition"
+                class="inline-flex items-center gap-1 text-xs font-semibold text-rose-600 hover:text-rose-700 px-2.5 py-1 rounded-lg hover:bg-rose-50 transition"
               >
                 <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                Remover
+                Excluir
               </button>
             </div>
 
@@ -2028,15 +2131,23 @@
                 }
               </div>
 
-              <div class="flex items-center gap-2">
+              <div class="flex flex-wrap items-center gap-2">
                 ${
                   dep.fotoFacial
                     ? `<button type="button" onclick="clearDependentPhoto('${dep.id}')" class="px-2.5 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-semibold transition">Remover Foto</button>`
                     : ''
                 }
-                <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-sky-50 text-tgr-navy border border-slate-300 text-xs font-semibold transition">
+                <button
+                  type="button"
+                  onclick="openDepCameraModal('${dep.id}')"
+                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-tgr-navy hover:bg-tgr-navyLight text-white text-xs font-semibold transition shadow-sm"
+                >
                   <i data-lucide="camera" class="w-3.5 h-3.5 text-tgr-cyan"></i>
-                  ${dep.fotoFacial ? 'Trocar Foto' : 'Anexar Foto'}
+                  Tirar Foto
+                </button>
+                <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-sky-50 text-tgr-navy border border-slate-300 text-xs font-semibold transition">
+                  <i data-lucide="image-plus" class="w-3.5 h-3.5 text-tgr-cyan"></i>
+                  Galeria
                   <input type="file" accept="image/*" class="hidden" onchange="handleDependentPhotoUpload('${dep.id}', event)" />
                 </label>
               </div>
@@ -2055,7 +2166,6 @@
     function normalizeAptoNumber(str) {
       const cleaned = String(str || '').trim().toLowerCase();
       if (!cleaned) return '';
-      // Preserva "0" ou "00" se o apartamento for exatamente zero; remove zeros à esquerda em números maiores
       const stripped = cleaned.replace(/^0+(?=\d)/, '');
       return stripped || '0';
     }
@@ -2274,7 +2384,7 @@
 
       const btnSubmit = document.getElementById('btn-submit-resident');
       btnSubmit.disabled = true;
-      btnSubmit.innerHTML = '<i data-lucide="loader-2" class="w-5 h-5 animate-spin"></i> Enviando com Segurança...';
+      btnSubmit.innerHTML = '<i data-lucide="loader-2" class="w-5 h-5 animate-spin"></i> Sincronizando ao banco TGR Sistemas...';
       lucide.createIcons();
 
       try {
@@ -2371,7 +2481,6 @@
       backToResidentGate();
     };
 
-    // Busca aprimorada: suporta apartamento "00"/"0", "Outra" torre e busca por e-mail/telefone ou unidade
     document.getElementById('resident-lookup-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const torreSel = document.getElementById('lookup-torre').value;
@@ -2397,7 +2506,6 @@
       try {
         let candidates = [];
         if (sb) {
-          // Busca por e-mail ou por unidade
           const queryFilters = [];
           if (confirmRaw.includes('@')) {
             queryFilters.push(sb.from('moradores').select('*').ilike('email', confirmRaw).limit(20));
@@ -2525,6 +2633,7 @@
 
     window.backToResidentGate = function () {
       stopCamera();
+      closeDepCameraModal();
       document.getElementById('resident-form-step').classList.add('hidden');
       document.getElementById('resident-gate-step').classList.remove('hidden');
       document.getElementById('lookup-error-box').classList.add('hidden');
@@ -2616,7 +2725,7 @@
               const start = c * CHUNK_SIZE;
               const chunk = parsedDocs.slice(start, start + CHUNK_SIZE).map(toDbRow);
               const pct = 20 + Math.round(((c + 1) / totalChunks) * 80);
-              progressText.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 text-tgr-cyan animate-spin"></i> Enviando para o Supabase (lote ${c + 1}/${totalChunks})...`;
+              progressText.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 text-tgr-cyan animate-spin"></i> Sincronizando ao banco TGR Sistemas (lote ${c + 1}/${totalChunks})...`;
               progressPct.textContent = `${pct}%`;
               progressBar.style.width = `${pct}%`;
               lucide.createIcons();
@@ -2628,7 +2737,7 @@
 
           progressBar.style.width = '100%';
           progressPct.textContent = '100%';
-          progressText.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4 text-tgr-emerald"></i> ${parsedDocs.length} moradores importados e sincronizados!`;
+          progressText.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4 text-tgr-emerald"></i> ${parsedDocs.length} moradores sincronizados ao banco TGR Sistemas!`;
           lucide.createIcons();
           showToast(`${parsedDocs.length} moradores importados com sucesso!`, 'success');
           setTimeout(() => progressBox.classList.add('hidden'), 4500);
@@ -2789,7 +2898,7 @@
       input.value = '';
 
       if (feedback) {
-        feedback.textContent = '✅ PIN salvo com sucesso no Supabase!';
+        feedback.textContent = '✅ PIN salvo com sucesso ao banco TGR Sistemas!';
         feedback.classList.remove('hidden');
       }
       showToast('PIN salvo com sucesso!', 'success');
@@ -2804,6 +2913,7 @@
 
     async function enterAdminPanel() {
       stopCamera();
+      closeDepCameraModal();
       document.getElementById('view-resident').classList.add('hidden');
       document.getElementById('view-admin').classList.remove('hidden');
       document.getElementById('btn-open-admin').classList.add('hidden');
