@@ -5,12 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TGR | Atualização Cadastral — Condomínio Wonder Morumbi</title>
 
-  <!-- Fontes Google: Inter, Plus Jakarta Sans & Barlow Condensed -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -35,16 +33,9 @@
     };
   </script>
 
-  <!-- Supabase JS v2 -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-  <!-- SheetJS para .xls, .xlsx e .csv -->
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
-
-  <!-- QRCode.js -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-
-  <!-- Ícones Lucide -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <style>
@@ -112,17 +103,12 @@
 </head>
 <body class="min-h-screen flex flex-col bg-slate-100 text-slate-800 antialiased">
 
-  <!-- ==================== CABEÇALHO INSTITUCIONAL TGR ==================== -->
   <header class="bg-tgr-navy text-white shadow-lg sticky top-0 z-40 border-b border-tgr-cyan/30 no-print">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-3">
       <div class="flex items-center justify-between gap-2 sm:gap-3">
-
-        <!-- Logo Oficial TGR -->
         <div class="flex items-center gap-2.5 sm:gap-4 min-w-0 overflow-hidden">
           <div id="header-logo-container" class="flex items-center gap-2 min-w-0 cursor-pointer" onclick="goHomeResident()"></div>
-
           <div class="hidden lg:block h-10 w-px bg-white/20 shrink-0"></div>
-
           <div class="hidden lg:flex flex-col min-w-0">
             <span class="text-sm font-display font-bold text-white tracking-tight flex items-center gap-1.5 truncate">
               <span class="w-2 h-2 rounded-full bg-tgr-emerald inline-block shrink-0"></span>
@@ -134,11 +120,10 @@
           </div>
         </div>
 
-        <!-- Botões de Acesso Gestão / Visão Morador -->
         <div class="flex items-center gap-2 shrink-0">
           <div id="header-sync-pill" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white/10 text-[11px] font-semibold text-slate-200 border border-white/10">
             <span class="w-2 h-2 rounded-full bg-tgr-emerald"></span>
-            <span>Banco TGR Sistemas</span>
+            <span>Dados Seguros TGR Sistemas</span>
           </div>
 
           <button
@@ -163,20 +148,14 @@
             <span class="sm:hidden">Morador</span>
           </button>
         </div>
-
       </div>
     </div>
   </header>
 
-  <!-- ==================== CONTEÚDO PRINCIPAL ==================== -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 no-print">
 
-    <!-- ===================================================================== -->
-    <!-- VISÃO 1: PORTAL DO MORADOR (LGPD + CADASTRO + DEPENDENTES)            -->
-    <!-- ===================================================================== -->
     <section id="view-resident" class="animate-fade-in space-y-6">
 
-      <!-- Banner Institucional -->
       <div class="bg-gradient-to-r from-tgr-navy via-tgr-navyLight to-tgr-navy rounded-2xl p-5 sm:p-6 text-white shadow-md border border-tgr-cyan/20">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
@@ -193,12 +172,11 @@
           </div>
           <div id="cloud-status-badge" class="self-start sm:self-center inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 text-xs font-medium text-slate-200 border border-white/10 shrink-0">
             <span class="w-2 h-2 rounded-full bg-tgr-emerald"></span>
-            Sincronizado ao banco TGR Sistemas
+            Dados Seguros TGR Sistemas
           </div>
         </div>
       </div>
 
-      <!-- ETAPA 0 DO MORADOR: TERMO OBRIGATÓRIO LGPD ANTES DO ACESSO -->
       <div id="resident-lgpd-step" class="max-w-3xl mx-auto bg-white rounded-2xl shadow-md border-2 border-tgr-navy/15 p-5 sm:p-8 space-y-6 animate-fade-in">
         <div class="flex items-start gap-4 border-b border-slate-100 pb-5">
           <div class="w-12 h-12 rounded-2xl bg-tgr-navy text-tgr-cyan flex items-center justify-center shrink-0 shadow-sm">
@@ -257,10 +235,7 @@
         </button>
       </div>
 
-      <!-- ETAPA 1 DO MORADOR: ESCOLHA SEGURA -->
       <div id="resident-gate-step" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 animate-fade-in">
-
-        <!-- OPÇÃO A: LOCALIZAR MEU CADASTRO -->
         <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-5">
           <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-4">
             <div>
@@ -345,7 +320,6 @@
           </form>
         </div>
 
-        <!-- OPÇÃO B: NOVO CADASTRO / ATUALIZAR DO ZERO -->
         <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 flex flex-col justify-between space-y-5">
           <div class="space-y-4">
             <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-4">
@@ -390,34 +364,32 @@
         </div>
       </div>
 
-      <!-- ETAPA 2 DO MORADOR: FORMULÁRIO DE ATUALIZAÇÃO + DEPENDENTES + FOTO FACIAL -->
       <div id="resident-form-step" class="hidden space-y-4 animate-fade-in">
         <div class="flex flex-wrap items-center justify-between gap-2 bg-white px-4 py-3 rounded-2xl border border-slate-200 shadow-sm">
           <div class="flex items-center gap-2">
             <span id="form-mode-badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-sky-50 text-tgr-navy border border-tgr-cyan/30">
               Novo Cadastro
             </span>
-            <span class="text-xs text-slate-500 hidden sm:inline">Preencha ou revise seus dados abaixo</span>
+            <span id="form-mode-subtitle" class="text-xs text-slate-500 hidden sm:inline">Preencha ou revise seus dados abaixo</span>
           </div>
           <button
             type="button"
-            onclick="backToResidentGate()"
+            onclick="cancelFormStep()"
             class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-tgr-navy px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 transition"
           >
             <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
-            Voltar ao Início
+            <span id="btn-cancel-form-label">Voltar ao Início</span>
           </button>
         </div>
 
         <form id="resident-form" class="grid grid-cols-1 lg:grid-cols-12 gap-6" novalidate>
           <input type="hidden" id="edit-resident-id" value="" />
 
-          <!-- COLUNA ESQUERDA: DADOS CADASTRAIS + DEPENDENTES -->
           <div class="lg:col-span-7 space-y-6">
             <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-5">
               <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                 <div>
-                  <h2 class="text-lg font-display font-bold text-tgr-navy">Seus Dados Cadastrais</h2>
+                  <h2 class="text-lg font-display font-bold text-tgr-navy">Dados Cadastrais do Morador</h2>
                   <p class="text-xs text-slate-500">Campos com <span class="text-rose-500 font-bold">*</span> são obrigatórios</p>
                 </div>
                 <span class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">
@@ -436,7 +408,7 @@
                     required
                     class="w-full px-3.5 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-tgr-cyan focus:bg-white transition"
                   >
-                    <option value="">Selecione sua torre...</option>
+                    <option value="">Selecione a torre...</option>
                     <option value="Torre VIEW">Torre VIEW</option>
                     <option value="Torre BREEZE">Torre BREEZE</option>
                     <option value="Torre PARK">Torre PARK</option>
@@ -466,7 +438,7 @@
                   id="input-nome"
                   type="text"
                   required
-                  placeholder="Digite seu nome completo"
+                  placeholder="Digite o nome completo"
                   class="w-full px-3.5 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-tgr-cyan focus:bg-white transition"
                 />
               </div>
@@ -479,7 +451,7 @@
                   id="input-email"
                   type="email"
                   required
-                  placeholder="seuemail@exemplo.com"
+                  placeholder="morador@exemplo.com"
                   class="w-full px-3.5 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-tgr-cyan focus:bg-white transition"
                 />
               </div>
@@ -538,7 +510,6 @@
               </div>
             </div>
 
-            <!-- BLOCO DE FILHOS / DEPENDENTES (MENORES DE IDADE) -->
             <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
                 <div>
@@ -564,14 +535,13 @@
             </div>
           </div>
 
-          <!-- COLUNA DIREITA: MÓDULO DE FOTO FACIAL -->
           <div class="lg:col-span-5 flex flex-col gap-5">
             <div class="bg-white rounded-2xl shadow-sm border-2 border-tgr-cyan/30 p-5 sm:p-6 flex-1 flex flex-col">
               <div class="flex items-start justify-between gap-2 border-b border-slate-100 pb-3 mb-4">
                 <div>
                   <h2 class="text-lg font-display font-bold text-tgr-navy flex items-center gap-2">
                     <i data-lucide="scan-face" class="w-5 h-5 text-tgr-cyan"></i>
-                    Sua Foto Facial <span class="text-rose-500">*</span>
+                    Foto Facial <span class="text-rose-500">*</span>
                   </h2>
                   <p class="text-xs text-slate-500 mt-0.5">Para cadastro nas controladoras faciais</p>
                 </div>
@@ -590,7 +560,7 @@
                   <div class="w-16 h-16 rounded-full bg-tgr-cyan/15 text-tgr-cyan flex items-center justify-center mb-3">
                     <i data-lucide="camera" class="w-8 h-8"></i>
                   </div>
-                  <p class="text-sm font-bold text-slate-700">Envie sua Foto Facial</p>
+                  <p class="text-sm font-bold text-slate-700">Envie a Foto Facial</p>
                   <p class="text-xs text-slate-400 mt-1">Use a câmera frontal ou escolha da galeria</p>
                 </div>
 
@@ -670,19 +640,15 @@
               class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-tgr-cyan to-tgr-cyanDark hover:brightness-105 text-white font-display font-bold text-base shadow-lg shadow-tgr-cyan/30 transition-all active:scale-[0.99] flex items-center justify-center gap-2.5"
             >
               <i data-lucide="send" class="w-5 h-5"></i>
-              Enviar Atualização Cadastral
+              <span id="btn-submit-resident-label">Enviar Atualização Cadastral</span>
             </button>
           </div>
         </form>
       </div>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- VISÃO 2: PAINEL ADMINISTRATIVO TGR (PROTEGIDO POR PIN)                -->
-    <!-- ===================================================================== -->
     <section id="view-admin" class="hidden animate-fade-in space-y-6">
 
-      <!-- Sub-abas da Gestão -->
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-2 flex flex-wrap gap-2">
         <button
           id="admin-tab-dashboard"
@@ -713,12 +679,8 @@
         </button>
       </div>
 
-      <!-- ------------------------------------------------------------------- -->
-      <!-- SUB-ABA 1: DASHBOARD & MORADORES                                    -->
-      <!-- ------------------------------------------------------------------- -->
       <div id="admin-sub-dashboard" class="space-y-6">
 
-        <!-- KPIs -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
             <div class="flex items-center justify-between">
@@ -765,15 +727,23 @@
           </div>
         </div>
 
-        <!-- Importação & Exportação Excel -->
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div>
-              <h3 class="text-base sm:text-lg font-display font-bold text-tgr-navy">Importação &amp; Exportação Excel</h3>
-              <p class="text-xs text-slate-500">Sincronizado ao banco TGR Sistemas • Suporta planilhas .xls, .xlsx e .csv</p>
+              <h3 class="text-base sm:text-lg font-display font-bold text-tgr-navy">Gestão de Moradores, Importação &amp; Exportação</h3>
+              <p class="text-xs text-slate-500">Dados Seguros TGR Sistemas • Adicione, edite, exclua ou importe/exporte planilhas</p>
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onclick="openAdminAddResidentForm()"
+                class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-tgr-navy hover:bg-tgr-navyLight text-white text-xs sm:text-sm font-bold shadow-sm transition"
+              >
+                <i data-lucide="user-plus" class="w-4 h-4 text-tgr-cyan"></i>
+                + Adicionar Morador
+              </button>
+
               <button
                 type="button"
                 onclick="refreshFromSupabase(true)"
@@ -785,10 +755,10 @@
 
               <label
                 for="excel-import-input"
-                class="cursor-pointer inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-tgr-navy hover:bg-tgr-navyLight text-white text-xs sm:text-sm font-semibold shadow-sm transition"
+                class="cursor-pointer inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-semibold shadow-sm transition"
               >
                 <i data-lucide="file-spreadsheet" class="w-4 h-4 text-tgr-cyan"></i>
-                Selecionar Excel (.xls / .xlsx)
+                Importar Excel
               </label>
               <input id="excel-import-input" type="file" accept=".xls,.xlsx,.csv" class="hidden" onchange="handleExcelImport(event)" />
 
@@ -830,7 +800,6 @@
             </div>
           </div>
 
-          <!-- Barra de Progresso -->
           <div id="import-progress-box" class="hidden rounded-xl bg-sky-50 border border-tgr-cyan/30 p-4 space-y-2">
             <div class="flex items-center justify-between text-xs font-bold text-tgr-navy">
               <span id="import-progress-text" class="flex items-center gap-2">
@@ -844,7 +813,6 @@
             </div>
           </div>
 
-          <!-- Filtros -->
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 pt-3 border-t border-slate-100">
             <div class="lg:col-span-5 relative">
               <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
@@ -893,7 +861,6 @@
           </div>
         </div>
 
-        <!-- Tabela Paginada -->
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
@@ -917,7 +884,7 @@
               <i data-lucide="inbox" class="w-6 h-6"></i>
             </div>
             <p class="text-sm font-semibold text-slate-700">Nenhum morador encontrado</p>
-            <p class="text-xs text-slate-400 mt-1">Importe a planilha Excel ou aguarde o envio dos moradores.</p>
+            <p class="text-xs text-slate-400 mt-1">Adicione um morador, importe uma planilha ou aguarde o envio.</p>
           </div>
 
           <div id="pagination-bar" class="hidden px-4 py-3 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
@@ -945,11 +912,7 @@
         </div>
       </div>
 
-      <!-- ------------------------------------------------------------------- -->
-      <!-- SUB-ABA 2: DIVULGAR (LINK, WHATSAPP, QR CODE E CARTAZ A4)           -->
-      <!-- ------------------------------------------------------------------- -->
       <div id="admin-sub-divulgar" class="hidden space-y-6">
-
         <div id="local-file-warning" class="hidden bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-start gap-3.5 shadow-sm">
           <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
             <i data-lucide="alert-triangle" class="w-5 h-5"></i>
@@ -957,7 +920,7 @@
           <div class="text-xs sm:text-sm text-amber-900 space-y-1">
             <p class="font-display font-bold text-amber-950">Atenção: arquivo aberto localmente (<code class="bg-amber-200/70 px-1.5 py-0.5 rounded font-mono text-[11px]">file:///</code>)</p>
             <p class="leading-relaxed">
-              Links locais não abrem no celular dos moradores. Cole o link <strong>https://</strong> do GitHub Pages abaixo para gerar o QR Code.
+              Links locais não abrem no celular dos moradores. Cole o link <strong>https://</strong> público abaixo para gerar o QR Code.
             </p>
           </div>
         </div>
@@ -982,7 +945,7 @@
                 <input
                   id="share-link-input"
                   type="url"
-                  placeholder="https://thiagotgrsistemasapp-collab.github.io/cadastro-wonder-morumbi/"
+                  placeholder="https://cadastrowonder.tgrsistemas.com.br/"
                   class="flex-1 px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-mono text-tgr-navy focus:outline-none focus:ring-2 focus:ring-tgr-cyan focus:bg-white transition"
                 />
                 <button
@@ -1065,12 +1028,7 @@
         </div>
       </div>
 
-      <!-- ------------------------------------------------------------------- -->
-      <!-- SUB-ABA 3: CONFIGURAÇÕES                                            -->
-      <!-- ------------------------------------------------------------------- -->
       <div id="admin-sub-config" class="hidden grid grid-cols-1 md:grid-cols-2 gap-6">
-
-        <!-- Upload de Logo Personalizado -->
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
           <div>
             <h3 class="text-lg font-display font-bold text-tgr-navy flex items-center gap-2">
@@ -1078,7 +1036,7 @@
               Logo Personalizado (TGR)
             </h3>
             <p class="text-xs text-slate-500 mt-1">
-              Envie seu logo (PNG, JPG ou WEBP). O sistema redimensiona automaticamente e salva no banco TGR Sistemas.
+              Envie seu logo (PNG, JPG ou WEBP). O sistema redimensiona automaticamente e salva em Dados Seguros TGR Sistemas.
             </p>
           </div>
 
@@ -1109,7 +1067,6 @@
           <canvas id="hidden-logo-canvas" class="hidden"></canvas>
         </div>
 
-        <!-- PIN, Webhook WhatsApp e Manutenção -->
         <div class="space-y-6">
           <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
             <div class="flex items-center justify-between gap-2">
@@ -1121,7 +1078,7 @@
                 PIN padrão (1234)
               </span>
             </div>
-            <p class="text-xs text-slate-500">Altere o PIN abaixo para maior segurança. Ele fica salvo no banco TGR Sistemas.</p>
+            <p class="text-xs text-slate-500">Altere o PIN abaixo para maior segurança. Ele fica salvo em Dados Seguros TGR Sistemas.</p>
             <form id="config-pin-form" class="flex gap-2" onsubmit="saveNewPin(event)">
               <input
                 id="config-new-pin"
@@ -1140,7 +1097,6 @@
             <p id="pin-save-feedback" class="hidden text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2"></p>
           </div>
 
-          <!-- Webhook Opcional de Disparo Automático WhatsApp -->
           <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-3">
             <h3 class="text-base font-display font-bold text-tgr-navy flex items-center gap-2">
               <i data-lucide="message-square-check" class="w-5 h-5 text-tgr-emerald"></i>
@@ -1172,7 +1128,7 @@
               Zona de Manutenção
             </h3>
             <p class="text-xs text-slate-500">
-              Precisa reimportar uma planilha limpa? Você pode apagar todos os registros atuais do banco TGR Sistemas.
+              Precisa reimportar uma planilha limpa? Você pode apagar todos os registros atuais em Dados Seguros TGR Sistemas.
             </p>
             <button
               type="button"
@@ -1185,11 +1141,9 @@
           </div>
         </div>
       </div>
-
     </section>
   </main>
 
-  <!-- ==================== MODAL DE CÂMERA PARA DEPENDENTE ==================== -->
   <div id="dep-camera-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-tgr-navy/80 backdrop-blur-sm no-print">
     <div class="bg-white rounded-3xl max-w-xs w-full p-5 shadow-2xl animate-fade-in border border-slate-200 space-y-3">
       <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
@@ -1234,7 +1188,6 @@
     </div>
   </div>
 
-  <!-- ==================== ÁREA OCULTA PARA IMPRESSÃO DO CARTAZ A4 ==================== -->
   <div id="print-poster-area" class="hidden">
     <div class="w-full bg-tgr-navy text-white rounded-3xl p-8 flex flex-col items-center text-center">
       <div id="poster-logo-container" class="mb-4"></div>
@@ -1262,7 +1215,6 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL DE PIN (ACESSO GESTÃO) ==================== -->
   <div id="pin-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-tgr-navy/75 backdrop-blur-sm no-print">
     <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl animate-fade-in border border-slate-200">
       <div class="w-12 h-12 rounded-2xl bg-tgr-navy text-tgr-cyan flex items-center justify-center mx-auto mb-3">
@@ -1293,7 +1245,6 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL DE DETALHES DO MORADOR (GESTÃO) ==================== -->
   <div id="detail-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-tgr-navy/75 backdrop-blur-sm no-print">
     <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl animate-fade-in border border-slate-200 space-y-4">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
@@ -1306,7 +1257,26 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL CONFIRMAÇÃO LIMPAR BASE ==================== -->
+  <div id="delete-resident-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-tgr-navy/75 backdrop-blur-sm no-print">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl animate-fade-in border border-rose-200 text-center space-y-4">
+      <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mx-auto">
+        <i data-lucide="trash-2" class="w-6 h-6"></i>
+      </div>
+      <div>
+        <h3 class="text-lg font-display font-bold text-tgr-navy">Excluir Cadastro do Morador?</h3>
+        <p id="delete-resident-desc" class="text-xs text-slate-500 mt-1">Esta ação removerá o morador selecionado da base.</p>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button type="button" onclick="closeDeleteResidentModal()" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold">
+          Cancelar
+        </button>
+        <button id="btn-confirm-delete-resident" type="button" onclick="confirmDeleteResident()" class="py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold">
+          Sim, Excluir
+        </button>
+      </div>
+    </div>
+  </div>
+
   <div id="clear-db-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-tgr-navy/75 backdrop-blur-sm no-print">
     <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl animate-fade-in border border-rose-200 text-center space-y-4">
       <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mx-auto">
@@ -1314,7 +1284,7 @@
       </div>
       <div>
         <h3 class="text-lg font-display font-bold text-tgr-navy">Limpar Base de Dados?</h3>
-        <p class="text-xs text-slate-500 mt-1">Esta ação removerá todos os moradores cadastrados no banco TGR Sistemas. Recomenda-se exportar o Excel antes.</p>
+        <p class="text-xs text-slate-500 mt-1">Esta ação removerá todos os moradores cadastrados em Dados Seguros TGR Sistemas. Recomenda-se exportar o Excel antes.</p>
       </div>
       <div class="grid grid-cols-2 gap-2.5">
         <button type="button" onclick="closeClearDbModal()" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold">
@@ -1327,15 +1297,14 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL DE COMPROVANTE + WHATSAPP (MORADOR) ==================== -->
   <div id="success-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-tgr-navy/75 backdrop-blur-sm no-print">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl animate-fade-in border border-slate-200">
       <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-tgr-emerald flex items-center justify-center mx-auto mb-4">
         <i data-lucide="check-circle-2" class="w-8 h-8"></i>
       </div>
-      <h3 class="text-xl font-display font-bold text-center text-tgr-navy">Cadastro Enviado com Sucesso!</h3>
+      <h3 class="text-xl font-display font-bold text-center text-tgr-navy">Cadastro Salvo com Sucesso!</h3>
       <p class="text-xs sm:text-sm text-center text-slate-600 mt-1 leading-relaxed">
-        Seus dados foram recebidos com criptografia e serão analisados pela <strong>TGR Sistemas de Segurança</strong> para liberação no controle de acesso.
+        Os dados foram salvos com criptografia em <strong>Dados Seguros TGR Sistemas</strong>.
       </p>
 
       <div class="mt-4 bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-2 text-xs">
@@ -1367,12 +1336,13 @@
 
       <div class="mt-4 space-y-2.5">
         <button
+          id="btn-modal-wa-receipt"
           type="button"
           onclick="openResidentWhatsappReceipt()"
           class="w-full py-3.5 px-4 rounded-xl bg-tgr-emerald hover:bg-emerald-600 text-white text-sm font-bold shadow-md shadow-emerald-500/20 transition flex items-center justify-center gap-2"
         >
           <i data-lucide="message-circle" class="w-4 h-4"></i>
-          Receber Comprovante no Meu WhatsApp
+          Receber Comprovante no WhatsApp
         </button>
 
         <button
@@ -1386,10 +1356,8 @@
     </div>
   </div>
 
-  <!-- ==================== TOASTS ==================== -->
   <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-[calc(100%-2rem)] pointer-events-none no-print"></div>
 
-  <!-- ==================== RODAPÉ ==================== -->
   <footer class="bg-white border-t border-slate-200 py-4 mt-8 no-print">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
       <div class="font-display font-bold text-tgr-navy">TGR Sistema de Segurança Eletrônica</div>
@@ -1397,7 +1365,6 @@
     </div>
   </footer>
 
-  <!-- ==================== SCRIPT PRINCIPAL (BANCO TGR SISTEMAS + LOCAL-FIRST) ==================== -->
   <script>
     const SUPABASE_URL = 'https://oujnukhvssjoanmvsjlu.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_2CjozbjNwh8j_tHL8rJc8Q_YOVJIdS8';
@@ -1408,7 +1375,7 @@
         sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
       }
     } catch (e) {
-      console.warn('Erro ao inicializar conexão com o banco TGR Sistemas:', e);
+      console.warn('Erro ao inicializar conexão com Dados Seguros TGR Sistemas:', e);
     }
 
     function getOfficialTgrLogoSVG(scale = 'header') {
@@ -1503,6 +1470,18 @@
       } catch (e) {}
     }
 
+    async function idbDeleteResident(id) {
+      try {
+        const database = await openIndexedDB();
+        return await new Promise((resolve) => {
+          const tx = database.transaction('residents', 'readwrite');
+          tx.objectStore('residents').delete(id);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        });
+      } catch (e) {}
+    }
+
     async function idbBulkPutResidents(items) {
       try {
         const database = await openIndexedDB();
@@ -1552,6 +1531,8 @@
     let lgpdAcceptedAt = '';
     let lastSubmittedReceipt = null;
     let isAdminAuthenticated = false;
+    let formOpenedFromAdmin = false;
+    let pendingDeleteResidentId = null;
     let currentPage = 1;
     const PAGE_SIZE = 50;
 
@@ -1683,7 +1664,7 @@
           updatePinStatusUI();
           syncShareLinkInput();
         }
-        updateStorageBadge('cloud', 'Sincronizado ao banco TGR Sistemas');
+        updateStorageBadge('cloud', 'Dados Seguros TGR Sistemas');
       } catch (e) {
         updateStorageBadge('local', 'Conexão Local');
       }
@@ -1711,7 +1692,7 @@
       }
 
       try {
-        updateStorageBadge('saving', 'Sincronizando ao banco TGR Sistemas...');
+        updateStorageBadge('saving', 'Sincronizando com Dados Seguros TGR Sistemas...');
         await loadConfigOnlyFromSupabase();
 
         let allCloudRows = [];
@@ -1739,10 +1720,10 @@
         updateKPIs();
         renderTable();
 
-        updateStorageBadge('cloud', 'Sincronizado ao banco TGR Sistemas');
-        if (manual) showToast('Sincronizado ao banco TGR Sistemas!', 'success');
+        updateStorageBadge('cloud', 'Dados Seguros TGR Sistemas');
+        if (manual) showToast('Dados atualizados em Dados Seguros TGR Sistemas!', 'success');
       } catch (err) {
-        console.warn('Erro ao sincronizar ao banco TGR Sistemas:', err);
+        console.warn('Erro ao sincronizar com Dados Seguros TGR Sistemas:', err);
         const localList = await idbGetAllResidents();
         if (localList.length > 0) {
           residents = localList;
@@ -1750,7 +1731,7 @@
           renderTable();
         }
         updateStorageBadge('local', 'Salvo localmente (offline)');
-        if (manual) showToast('Não foi possível conectar ao banco TGR Sistemas agora.', 'warning');
+        if (manual) showToast('Não foi possível conectar a Dados Seguros TGR Sistemas agora.', 'warning');
       }
     };
 
@@ -1771,14 +1752,14 @@
       try {
         const { error } = await sb.from('config').upsert({ key, value: value || '' }, { onConflict: 'key' });
         if (error) throw error;
-        updateStorageBadge('cloud', 'Sincronizado ao banco TGR Sistemas');
+        updateStorageBadge('cloud', 'Dados Seguros TGR Sistemas');
       } catch (e) {
-        console.warn('Erro ao salvar config no banco TGR Sistemas:', e);
+        console.warn('Erro ao salvar config em Dados Seguros TGR Sistemas:', e);
       }
     }
 
     async function saveResidentToDB(residentObj) {
-      updateStorageBadge('saving', 'Sincronizando ao banco TGR Sistemas...');
+      updateStorageBadge('saving', 'Salvando em Dados Seguros TGR Sistemas...');
       await idbPutResident(residentObj);
 
       const idx = residents.findIndex((r) => r.id === residentObj.id);
@@ -1794,14 +1775,14 @@
         try {
           const { error } = await sb.from('moradores').upsert(toDbRow(residentObj), { onConflict: 'id' });
           if (error) throw error;
-          updateStorageBadge('cloud', 'Sincronizado ao banco TGR Sistemas');
+          updateStorageBadge('cloud', 'Dados Seguros TGR Sistemas');
         } catch (e) {
-          console.warn('Erro ao gravar morador no banco TGR Sistemas:', e);
+          console.warn('Erro ao gravar morador em Dados Seguros TGR Sistemas:', e);
           updateStorageBadge('local', 'Salvo localmente');
         }
       }
 
-      if (appConfig.whatsappWebhook) {
+      if (appConfig.whatsappWebhook && !formOpenedFromAdmin) {
         try {
           fetch(appConfig.whatsappWebhook, {
             method: 'POST',
@@ -1903,7 +1884,7 @@
             await saveConfigKeyToSupabase('customLogo', dataUrl);
 
             if (feedback) {
-              feedback.textContent = '✅ Logo salvo com sucesso ao banco TGR Sistemas!';
+              feedback.textContent = '✅ Logo salvo com sucesso em Dados Seguros TGR Sistemas!';
               feedback.classList.remove('hidden');
             }
             showToast('Logo salvo com sucesso!', 'success');
@@ -1931,9 +1912,6 @@
       showToast('Logo padrão restaurado!', 'info');
     };
 
-    // =========================================================================
-    // DEPENDENTES (ADICIONAR, EXCLUIR, TIRAR FOTO NA CÂMERA OU GALERIA)
-    // =========================================================================
     window.addDependentRow = function (prefill = null) {
       const dep = prefill || {
         id: `dep-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
@@ -2378,17 +2356,18 @@
       }
 
       if (!currentPhotoBase64) {
-        showToast('Envie sua foto facial antes de concluir.', 'warning');
+        showToast('Envie a foto facial antes de concluir.', 'warning');
         return;
       }
 
+      const existingId = document.getElementById('edit-resident-id').value;
       const btnSubmit = document.getElementById('btn-submit-resident');
       btnSubmit.disabled = true;
-      btnSubmit.innerHTML = '<i data-lucide="loader-2" class="w-5 h-5 animate-spin"></i> Sincronizando ao banco TGR Sistemas...';
+      btnSubmit.innerHTML = '<i data-lucide="loader-2" class="w-5 h-5 animate-spin"></i> Salvando em Dados Seguros TGR Sistemas...';
       lucide.createIcons();
 
       try {
-        const existingId = document.getElementById('edit-resident-id').value;
+        const existingRecord = existingId ? residents.find((r) => r.id === existingId) : null;
         const id = existingId || `mor-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
         const now = new Date();
         const formattedDate = now.toLocaleString('pt-BR');
@@ -2396,6 +2375,7 @@
         const protocol = `TGR-${String(Date.now()).slice(-6)}`;
 
         const residentObj = {
+          ...(existingRecord || {}),
           id,
           unidade,
           torre,
@@ -2411,11 +2391,23 @@
           atualizadoEm: formattedDate,
           atualizado: true,
           updatedAtMs: Date.now(),
-          lgpdAceito: true,
-          lgpdAceitoEm: lgpdAcceptedAt || formattedDate,
+          lgpdAceito: existingRecord?.lgpdAceito ? true : true,
+          lgpdAceitoEm: existingRecord?.lgpdAceitoEm || lgpdAcceptedAt || formattedDate,
         };
 
         await saveResidentToDB(residentObj);
+
+        if (formOpenedFromAdmin) {
+          formOpenedFromAdmin = false;
+          document.getElementById('resident-form-step').classList.add('hidden');
+          document.getElementById('view-admin').classList.remove('hidden');
+          updateKPIs();
+          renderTable();
+          showToast(existingId ? 'Cadastro do morador atualizado!' : 'Novo morador adicionado!', 'success');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          lucide.createIcons();
+          return;
+        }
 
         lastSubmittedReceipt = {
           protocol,
@@ -2439,7 +2431,7 @@
         lucide.createIcons();
       } finally {
         btnSubmit.disabled = false;
-        btnSubmit.innerHTML = '<i data-lucide="send" class="w-5 h-5"></i> Enviar Atualização Cadastral';
+        btnSubmit.innerHTML = `<i data-lucide="send" class="w-5 h-5"></i> <span id="btn-submit-resident-label">${existingId ? 'Salvar Alterações do Cadastro' : 'Enviar Atualização Cadastral'}</span>`;
         lucide.createIcons();
       }
     });
@@ -2467,7 +2459,7 @@
         return;
       }
       const waPhone = cleanDigits.startsWith('55') ? cleanDigits : `55${cleanDigits}`;
-      const siteUrl = getEffectivePublicUrl() || 'https://thiagotgrsistemasapp-collab.github.io/cadastro-wonder-morumbi/';
+      const siteUrl = getEffectivePublicUrl() || 'https://cadastrowonder.tgrsistemas.com.br/';
 
       const msg = r.atualizado
         ? `Olá, *${r.nome}* (${r.unidade})! 👋\n\nA equipe da *TGR Sistemas* confirma o recebimento da sua atualização cadastral do *Condomínio Wonder Morumbi*. Seus dados e sua foto facial já estão em análise para liberação no sistema de acesso.`
@@ -2568,7 +2560,7 @@
           return;
         }
 
-        openPrefilledResidentForm(matched);
+        openPrefilledResidentForm(matched, false);
       } finally {
         btnLookup.disabled = false;
         btnLookup.innerHTML = '<i data-lucide="search-check" class="w-4 h-4 text-tgr-cyan"></i> Validar e Abrir Meu Cadastro';
@@ -2576,7 +2568,8 @@
       }
     });
 
-    function openPrefilledResidentForm(r) {
+    function openPrefilledResidentForm(r, fromAdmin = false) {
+      formOpenedFromAdmin = !!fromAdmin;
       const parsed = extractTorreApto(r.unidade);
       document.getElementById('edit-resident-id').value = r.id;
       document.getElementById('input-torre').value = r.torre || parsed.torre || 'Outra';
@@ -2603,16 +2596,38 @@
       }
 
       const badge = document.getElementById('form-mode-badge');
-      badge.textContent = 'Cadastro Localizado • Atualização';
-      badge.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200';
+      const subtitle = document.getElementById('form-mode-subtitle');
+      const cancelLabel = document.getElementById('btn-cancel-form-label');
+      const submitLabel = document.getElementById('btn-submit-resident-label');
 
-      document.getElementById('resident-gate-step').classList.add('hidden');
+      if (fromAdmin) {
+        badge.textContent = 'Gestão • Editar Cadastro';
+        badge.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200';
+        if (subtitle) subtitle.textContent = `Editando unidade: ${r.unidade || r.nome}`;
+        if (cancelLabel) cancelLabel.textContent = 'Voltar à Gestão';
+        if (submitLabel) submitLabel.textContent = 'Salvar Alterações do Cadastro';
+
+        document.getElementById('view-admin').classList.add('hidden');
+        document.getElementById('view-resident').classList.remove('hidden');
+        document.getElementById('resident-lgpd-step').classList.add('hidden');
+        document.getElementById('resident-gate-step').classList.add('hidden');
+      } else {
+        badge.textContent = 'Cadastro Localizado • Atualização';
+        badge.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200';
+        if (subtitle) subtitle.textContent = 'Preencha ou revise seus dados abaixo';
+        if (cancelLabel) cancelLabel.textContent = 'Voltar ao Início';
+        if (submitLabel) submitLabel.textContent = 'Enviar Atualização Cadastral';
+
+        document.getElementById('resident-gate-step').classList.add('hidden');
+      }
+
       document.getElementById('resident-form-step').classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
       lucide.createIcons();
     }
 
     window.openBlankResidentForm = function () {
+      formOpenedFromAdmin = false;
       document.getElementById('resident-form').reset();
       document.getElementById('edit-resident-id').value = '';
       currentPlates = [];
@@ -2622,8 +2637,15 @@
       clearPhoto();
 
       const badge = document.getElementById('form-mode-badge');
+      const subtitle = document.getElementById('form-mode-subtitle');
+      const cancelLabel = document.getElementById('btn-cancel-form-label');
+      const submitLabel = document.getElementById('btn-submit-resident-label');
+
       badge.textContent = 'Novo Cadastro / Atualização do Zero';
       badge.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-sky-50 text-tgr-navy border border-tgr-cyan/30';
+      if (subtitle) subtitle.textContent = 'Preencha ou revise seus dados abaixo';
+      if (cancelLabel) cancelLabel.textContent = 'Voltar ao Início';
+      if (submitLabel) submitLabel.textContent = 'Enviar Atualização Cadastral';
 
       document.getElementById('resident-gate-step').classList.add('hidden');
       document.getElementById('resident-form-step').classList.remove('hidden');
@@ -2631,12 +2653,115 @@
       lucide.createIcons();
     };
 
+    window.openAdminAddResidentForm = function () {
+      formOpenedFromAdmin = true;
+      document.getElementById('resident-form').reset();
+      document.getElementById('edit-resident-id').value = '';
+      currentPlates = [];
+      renderVehicleChips();
+      currentDependents = [];
+      renderDependentsList();
+      clearPhoto();
+
+      const badge = document.getElementById('form-mode-badge');
+      const subtitle = document.getElementById('form-mode-subtitle');
+      const cancelLabel = document.getElementById('btn-cancel-form-label');
+      const submitLabel = document.getElementById('btn-submit-resident-label');
+
+      badge.textContent = 'Gestão • Novo Morador';
+      badge.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-sky-50 text-tgr-navy border border-tgr-cyan/30';
+      if (subtitle) subtitle.textContent = 'Adicionando novo morador diretamente pela gestão';
+      if (cancelLabel) cancelLabel.textContent = 'Voltar à Gestão';
+      if (submitLabel) submitLabel.textContent = 'Salvar Novo Morador';
+
+      document.getElementById('view-admin').classList.add('hidden');
+      document.getElementById('view-resident').classList.remove('hidden');
+      document.getElementById('resident-lgpd-step').classList.add('hidden');
+      document.getElementById('resident-gate-step').classList.add('hidden');
+      document.getElementById('resident-form-step').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      lucide.createIcons();
+    };
+
+    window.openAdminEditResidentForm = function (id) {
+      const r = residents.find((x) => x.id === id);
+      if (!r) return;
+      closeDetailModal();
+      openPrefilledResidentForm(r, true);
+    };
+
+    window.cancelFormStep = function () {
+      stopCamera();
+      closeDepCameraModal();
+      document.getElementById('resident-form-step').classList.add('hidden');
+
+      if (formOpenedFromAdmin) {
+        formOpenedFromAdmin = false;
+        document.getElementById('view-resident').classList.add('hidden');
+        document.getElementById('view-admin').classList.remove('hidden');
+        renderTable();
+      } else {
+        document.getElementById('resident-gate-step').classList.remove('hidden');
+        document.getElementById('lookup-error-box').classList.add('hidden');
+      }
+      lucide.createIcons();
+    };
+
     window.backToResidentGate = function () {
+      formOpenedFromAdmin = false;
       stopCamera();
       closeDepCameraModal();
       document.getElementById('resident-form-step').classList.add('hidden');
       document.getElementById('resident-gate-step').classList.remove('hidden');
       document.getElementById('lookup-error-box').classList.add('hidden');
+    };
+
+    window.openDeleteResidentModal = function (id) {
+      const r = residents.find((x) => x.id === id);
+      if (!r) return;
+      pendingDeleteResidentId = id;
+      const desc = document.getElementById('delete-resident-desc');
+      if (desc) {
+        desc.textContent = `Deseja realmente excluir "${r.nome || 'Sem nome'}" (${r.unidade || 'Sem unidade'})? Esta ação não pode ser desfeita.`;
+      }
+      document.getElementById('delete-resident-modal').classList.remove('hidden');
+      lucide.createIcons();
+    };
+
+    window.closeDeleteResidentModal = function () {
+      pendingDeleteResidentId = null;
+      document.getElementById('delete-resident-modal').classList.add('hidden');
+    };
+
+    window.confirmDeleteResident = async function () {
+      if (!pendingDeleteResidentId) return;
+      const idToDelete = pendingDeleteResidentId;
+      const btn = document.getElementById('btn-confirm-delete-resident');
+      btn.disabled = true;
+      btn.textContent = 'Excluindo...';
+
+      try {
+        updateStorageBadge('saving', 'Excluindo registro...');
+        await idbDeleteResident(idToDelete);
+        residents = residents.filter((r) => r.id !== idToDelete);
+
+        if (sb) {
+          const { error } = await sb.from('moradores').delete().eq('id', idToDelete);
+          if (error) throw error;
+        }
+
+        closeDetailModal();
+        closeDeleteResidentModal();
+        updateKPIs();
+        renderTable();
+        updateStorageBadge('cloud', 'Dados Seguros TGR Sistemas');
+        showToast('Cadastro do morador excluído com sucesso!', 'info');
+      } catch (err) {
+        showToast('Erro ao excluir morador: ' + (err.message || ''), 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Sim, Excluir';
+      }
     };
 
     window.handleExcelImport = function (event) {
@@ -2725,7 +2850,7 @@
               const start = c * CHUNK_SIZE;
               const chunk = parsedDocs.slice(start, start + CHUNK_SIZE).map(toDbRow);
               const pct = 20 + Math.round(((c + 1) / totalChunks) * 80);
-              progressText.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 text-tgr-cyan animate-spin"></i> Sincronizando ao banco TGR Sistemas (lote ${c + 1}/${totalChunks})...`;
+              progressText.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 text-tgr-cyan animate-spin"></i> Enviando para Dados Seguros TGR Sistemas (lote ${c + 1}/${totalChunks})...`;
               progressPct.textContent = `${pct}%`;
               progressBar.style.width = `${pct}%`;
               lucide.createIcons();
@@ -2737,7 +2862,7 @@
 
           progressBar.style.width = '100%';
           progressPct.textContent = '100%';
-          progressText.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4 text-tgr-emerald"></i> ${parsedDocs.length} moradores sincronizados ao banco TGR Sistemas!`;
+          progressText.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4 text-tgr-emerald"></i> ${parsedDocs.length} moradores salvos em Dados Seguros TGR Sistemas!`;
           lucide.createIcons();
           showToast(`${parsedDocs.length} moradores importados com sucesso!`, 'success');
           setTimeout(() => progressBox.classList.add('hidden'), 4500);
@@ -2856,6 +2981,7 @@
     };
 
     window.goHomeResident = function () {
+      formOpenedFromAdmin = false;
       if (!document.getElementById('view-admin').classList.contains('hidden')) exitAdminPanel();
     };
 
@@ -2898,7 +3024,7 @@
       input.value = '';
 
       if (feedback) {
-        feedback.textContent = '✅ PIN salvo com sucesso ao banco TGR Sistemas!';
+        feedback.textContent = '✅ PIN salvo com sucesso em Dados Seguros TGR Sistemas!';
         feedback.classList.remove('hidden');
       }
       showToast('PIN salvo com sucesso!', 'success');
@@ -2912,6 +3038,7 @@
     };
 
     async function enterAdminPanel() {
+      formOpenedFromAdmin = false;
       stopCamera();
       closeDepCameraModal();
       document.getElementById('view-resident').classList.add('hidden');
@@ -2929,6 +3056,7 @@
     }
 
     window.exitAdminPanel = function () {
+      formOpenedFromAdmin = false;
       document.getElementById('view-admin').classList.add('hidden');
       document.getElementById('view-resident').classList.remove('hidden');
       document.getElementById('btn-back-resident').classList.add('hidden');
@@ -3074,19 +3202,15 @@
               <td class="py-3 px-4 whitespace-nowrap">${statusBadge}</td>
               <td class="py-3 px-4 whitespace-nowrap text-right">
                 <div class="inline-flex items-center gap-1.5">
-                  <button type="button" onclick="sendAdminResidentWhatsapp('${r.id}')" title="Enviar WhatsApp" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-semibold transition inline-flex items-center gap-1">
-                    <i data-lucide="message-circle" class="w-3.5 h-3.5 text-tgr-emerald"></i>WhatsApp
+                  <button type="button" onclick="openAdminEditResidentForm('${r.id}')" title="Editar Cadastro" class="px-2.5 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-tgr-navy text-xs font-semibold transition inline-flex items-center gap-1">
+                    <i data-lucide="pencil" class="w-3.5 h-3.5 text-tgr-cyan"></i>Editar
                   </button>
                   <button type="button" onclick="openDetailModal('${r.id}')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-tgr-navy text-xs font-semibold transition">
                     Ver
                   </button>
-                  ${
-                    r.fotoFacial
-                      ? `<button type="button" onclick="downloadResidentPhoto('${r.id}')" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-tgr-navy text-xs font-semibold transition">
-                          <i data-lucide="download" class="w-3.5 h-3.5 text-tgr-cyan"></i>Foto
-                        </button>`
-                      : ''
-                  }
+                  <button type="button" onclick="openDeleteResidentModal('${r.id}')" title="Excluir Morador" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold transition inline-flex items-center gap-1">
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>Excluir
+                  </button>
                 </div>
               </td>
             </tr>
@@ -3153,8 +3277,11 @@
           ${depsHtml}
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <button type="button" onclick="openAdminEditResidentForm('${r.id}')" class="w-full py-2.5 rounded-xl bg-tgr-cyan hover:bg-tgr-cyanDark text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2">
+            <i data-lucide="pencil" class="w-4 h-4"></i> Editar Cadastro
+          </button>
           <button type="button" onclick="sendAdminResidentWhatsapp('${r.id}')" class="w-full py-2.5 rounded-xl bg-tgr-emerald hover:bg-emerald-600 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2">
-            <i data-lucide="message-circle" class="w-4 h-4"></i> Enviar Aviso WhatsApp
+            <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
           </button>
           ${
             r.fotoFacial
@@ -3163,6 +3290,9 @@
                 </button>`
               : ''
           }
+          <button type="button" onclick="openDeleteResidentModal('${r.id}')" class="w-full py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs sm:text-sm font-bold flex items-center justify-center gap-2">
+            <i data-lucide="trash-2" class="w-4 h-4"></i> Excluir Morador
+          </button>
         </div>
       `;
       document.getElementById('detail-modal').classList.remove('hidden');
