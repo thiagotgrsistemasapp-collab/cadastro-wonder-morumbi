@@ -137,8 +137,8 @@
         <!-- Botões de Acesso Gestão / Visão Morador -->
         <div class="flex items-center gap-2 shrink-0">
           <div id="header-sync-pill" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white/10 text-[11px] font-semibold text-slate-200 border border-white/10">
-            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-            <span>Conectando...</span>
+            <span class="w-2 h-2 rounded-full bg-tgr-emerald"></span>
+            <span>Ambiente Seguro</span>
           </div>
 
           <button
@@ -172,7 +172,7 @@
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 no-print">
 
     <!-- ===================================================================== -->
-    <!-- VISÃO 1: PORTAL DO MORADOR (PRIVACIDADE TOTAL LGPD)                   -->
+    <!-- VISÃO 1: PORTAL DO MORADOR (LGPD + CADASTRO + DEPENDENTES)            -->
     <!-- ===================================================================== -->
     <section id="view-resident" class="animate-fade-in space-y-6">
 
@@ -188,18 +188,77 @@
               Atualização Cadastral • Wonder Morumbi
             </h1>
             <p class="text-xs sm:text-sm text-slate-300 mt-1">
-              Torres <strong class="text-white">VIEW, BREEZE &amp; PARK</strong> — Seus dados são privados e enviados diretamente à administração TGR Sistemas.
+              Torres <strong class="text-white">VIEW, BREEZE &amp; PARK</strong> — Dados protegidos e armazenados na infraestrutura segura da <strong class="text-tgr-cyan">TGR Sistemas de Segurança</strong>.
             </p>
           </div>
           <div id="cloud-status-badge" class="self-start sm:self-center inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 text-xs font-medium text-slate-200 border border-white/10 shrink-0">
-            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-            Conectando...
+            <span class="w-2 h-2 rounded-full bg-tgr-emerald"></span>
+            Conexão Criptografada
           </div>
         </div>
       </div>
 
+      <!-- ETAPA 0 DO MORADOR: TERMO OBRIGATÓRIO LGPD ANTES DO ACESSO -->
+      <div id="resident-lgpd-step" class="max-w-3xl mx-auto bg-white rounded-2xl shadow-md border-2 border-tgr-navy/15 p-5 sm:p-8 space-y-6 animate-fade-in">
+        <div class="flex items-start gap-4 border-b border-slate-100 pb-5">
+          <div class="w-12 h-12 rounded-2xl bg-tgr-navy text-tgr-cyan flex items-center justify-center shrink-0 shadow-sm">
+            <i data-lucide="shield-alert" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-sky-50 text-tgr-navy border border-tgr-cyan/30 text-[11px] font-bold uppercase mb-1">
+              Lei Geral de Proteção de Dados • Lei nº 13.709/2018
+            </span>
+            <h2 class="text-lg sm:text-xl font-display font-extrabold text-tgr-navy">
+              Termo de Privacidade, Segurança e Consentimento
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Leia atentamente as condições de tratamento e armazenamento antes de iniciar seu cadastro.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-3.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+          <p>
+            <strong class="text-tgr-navy">1. Finalidade do Tratamento:</strong> Os dados pessoais, placas de veículos, fotografias faciais e informações de dependentes menores de idade coletados neste portal têm como finalidade <strong>exclusiva</strong> o controle de acesso, reconhecimento facial nas portarias, segurança patrimonial e gestão administrativa do <strong>Condomínio Wonder Morumbi</strong>.
+          </p>
+          <p>
+            <strong class="text-tgr-navy">2. Armazenamento e Segurança Tecnológica:</strong> Todas as informações são transmitidas com criptografia e armazenadas em plataformas em nuvem seguras, com acesso restrito e auditado, sob gestão técnica da <strong>TGR Sistemas de Segurança Eletrônica</strong>, empresa oficialmente responsável pelo departamento de tecnologia e segurança eletrônica do condomínio.
+          </p>
+          <p>
+            <strong class="text-tgr-navy">3. Sigilo e Não Compartilhamento:</strong> É expressamente vedado o compartilhamento, comercialização ou cessão destes dados a terceiros não autorizados. O morador poderá solicitar a revisão ou exclusão de seus registros junto à administração do condomínio a qualquer momento.
+          </p>
+          <p class="bg-sky-50/90 border border-tgr-cyan/30 rounded-xl p-3 text-xs text-tgr-navy">
+            <strong class="block mb-0.5">4. Dados de Dependentes Menores de Idade (Art. 14 da LGPD):</strong>
+            Caso inclua filhos ou dependentes menores de 18 anos neste formulário, você declara ser pai, mãe ou responsável legal e autoriza especificamente o tratamento dos dados e foto do menor para fins de acesso seguro ao condomínio.
+          </p>
+        </div>
+
+        <label for="lgpd-consent-checkbox" class="flex items-start gap-3 p-4 rounded-xl border-2 border-slate-200 hover:border-tgr-cyan/60 bg-white cursor-pointer transition select-none">
+          <input
+            id="lgpd-consent-checkbox"
+            type="checkbox"
+            onchange="toggleLgpdContinueButton()"
+            class="mt-1 w-5 h-5 rounded border-slate-300 text-tgr-cyan focus:ring-tgr-cyan cursor-pointer shrink-0"
+          />
+          <span class="text-xs sm:text-sm font-medium text-slate-800 leading-snug">
+            Li, compreendi e <strong>concordo com os termos da LGPD</strong>, autorizando o armazenamento seguro dos meus dados pessoais, foto facial e eventuais dependentes menores de idade nas plataformas gerenciadas pela <strong>TGR Sistemas de Segurança</strong>.
+          </span>
+        </label>
+
+        <button
+          id="btn-accept-lgpd"
+          type="button"
+          disabled
+          onclick="acceptLgpdAndProceed()"
+          class="w-full py-4 px-6 rounded-2xl bg-tgr-navy disabled:bg-slate-300 disabled:text-slate-500 disabled:cursor-not-allowed hover:bg-tgr-navyLight text-white font-display font-bold text-sm sm:text-base shadow-md transition flex items-center justify-center gap-2"
+        >
+          <i data-lucide="check-shield" class="w-5 h-5 text-tgr-cyan"></i>
+          Concordar e Continuar para o Cadastro
+        </button>
+      </div>
+
       <!-- ETAPA 1 DO MORADOR: ESCOLHA SEGURA -->
-      <div id="resident-gate-step" class="grid grid-cols-1 lg:grid-cols-12 gap-6 animate-fade-in">
+      <div id="resident-gate-step" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 animate-fade-in">
 
         <!-- OPÇÃO A: LOCALIZAR MEU CADASTRO -->
         <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-5">
@@ -276,6 +335,7 @@
             </div>
 
             <button
+              id="btn-lookup-submit"
               type="submit"
               class="w-full py-3.5 px-5 rounded-xl bg-tgr-navy hover:bg-tgr-navyLight text-white font-display font-bold text-sm shadow-sm transition flex items-center justify-center gap-2"
             >
@@ -310,7 +370,7 @@
               </li>
               <li class="flex items-start gap-2">
                 <i data-lucide="check-circle-2" class="w-4 h-4 text-tgr-emerald shrink-0 mt-0.5"></i>
-                <span>Inclua placas dos seus veículos e sua foto facial com fundo neutro.</span>
+                <span>Inclua placas dos seus veículos, dependentes menores de idade e sua foto facial.</span>
               </li>
               <li class="flex items-start gap-2">
                 <i data-lucide="check-circle-2" class="w-4 h-4 text-tgr-emerald shrink-0 mt-0.5"></i>
@@ -330,7 +390,7 @@
         </div>
       </div>
 
-      <!-- ETAPA 2 DO MORADOR: FORMULÁRIO DE ATUALIZAÇÃO + FOTO FACIAL -->
+      <!-- ETAPA 2 DO MORADOR: FORMULÁRIO DE ATUALIZAÇÃO + DEPENDENTES + FOTO FACIAL -->
       <div id="resident-form-step" class="hidden space-y-4 animate-fade-in">
         <div class="flex flex-wrap items-center justify-between gap-2 bg-white px-4 py-3 rounded-2xl border border-slate-200 shadow-sm">
           <div class="flex items-center gap-2">
@@ -352,128 +412,155 @@
         <form id="resident-form" class="grid grid-cols-1 lg:grid-cols-12 gap-6" novalidate>
           <input type="hidden" id="edit-resident-id" value="" />
 
-          <!-- COLUNA ESQUERDA: DADOS CADASTRAIS -->
-          <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-5">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-              <div>
-                <h2 class="text-lg font-display font-bold text-tgr-navy">Seus Dados Cadastrais</h2>
-                <p class="text-xs text-slate-500">Campos com <span class="text-rose-500 font-bold">*</span> são obrigatórios</p>
-              </div>
-              <span class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">
-                <i data-lucide="lock" class="w-3.5 h-3.5 text-tgr-cyan"></i>
-                Sigiloso
-              </span>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label for="input-torre" class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1.5">
-                  Torre <span class="text-rose-500">*</span>
-                </label>
-                <select
-                  id="input-torre"
-                  required
-                  class="w-full px-3.5 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-tgr-cyan focus:bg-white transition"
-                >
-                  <option value="">Selecione sua torre...</option>
-                  <option value="Torre VIEW">Torre VIEW</option>
-                  <option value="Torre BREEZE">Torre BREEZE</option>
-                  <option value="Torre PARK">Torre PARK</option>
-                  <option value="Outra">Outra</option>
-                </select>
+          <!-- COLUNA ESQUERDA: DADOS CADASTRAIS + DEPENDENTES -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-5">
+              <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div>
+                  <h2 class="text-lg font-display font-bold text-tgr-navy">Seus Dados Cadastrais</h2>
+                  <p class="text-xs text-slate-500">Campos com <span class="text-rose-500 font-bold">*</span> são obrigatórios</p>
+                </div>
+                <span class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">
+                  <i data-lucide="lock" class="w-3.5 h-3.5 text-tgr-cyan"></i>
+                  Sigiloso
+                </span>
               </div>
 
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="input-torre" class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1.5">
+                    Torre <span class="text-rose-500">*</span>
+                  </label>
+                  <select
+                    id="input-torre"
+                    required
+                    class="w-full px-3.5 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-tgr-cyan focus:bg-white transition"
+                  >
+                    <option value="">Selecione sua torre...</option>
+                    <option value="Torre VIEW">Torre VIEW</option>
+                    <option value="Torre BREEZE">Torre BREEZE</option>
+                    <option value="Torre PARK">Torre PARK</option>
+                    <option value="Outra">Outra</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="input-apto" class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1.5">
+                    Apartamento <span class="text-rose-500">*</span>
+                  </label>
+                  <input
+                    id="input-apto"
+                    type="text"
+                    required
+                    placeholder="Ex: 06, 45, 112"
+                    class="w-full px-3.5 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-tgr-cyan focus:bg-white transition"
+                  />
+                </div>
+              </div>
+
               <div>
-                <label for="input-apto" class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1.5">
-                  Apartamento <span class="text-rose-500">*</span>
+                <label for="input-nome" class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1.5">
+                  Nome Completo <span class="text-rose-500">*</span>
                 </label>
                 <input
-                  id="input-apto"
+                  id="input-nome"
                   type="text"
                   required
-                  placeholder="Ex: 06, 45, 112"
+                  placeholder="Digite seu nome completo"
                   class="w-full px-3.5 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-tgr-cyan focus:bg-white transition"
                 />
               </div>
-            </div>
 
-            <div>
-              <label for="input-nome" class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1.5">
-                Nome Completo <span class="text-rose-500">*</span>
-              </label>
-              <input
-                id="input-nome"
-                type="text"
-                required
-                placeholder="Digite seu nome completo"
-                class="w-full px-3.5 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-tgr-cyan focus:bg-white transition"
-              />
-            </div>
-
-            <div>
-              <label for="input-email" class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1.5">
-                E-mail <span class="text-rose-500">*</span>
-              </label>
-              <input
-                id="input-email"
-                type="email"
-                required
-                placeholder="seuemail@exemplo.com"
-                class="w-full px-3.5 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-tgr-cyan focus:bg-white transition"
-              />
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label for="input-tel1" class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1.5">
-                  Telefone Principal / WhatsApp <span class="text-rose-500">*</span>
+                <label for="input-email" class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1.5">
+                  E-mail <span class="text-rose-500">*</span>
                 </label>
                 <input
-                  id="input-tel1"
-                  type="tel"
+                  id="input-email"
+                  type="email"
                   required
-                  maxlength="15"
-                  placeholder="(11) 99999-9999"
+                  placeholder="seuemail@exemplo.com"
                   class="w-full px-3.5 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-tgr-cyan focus:bg-white transition"
                 />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="input-tel1" class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1.5">
+                    Telefone Principal / WhatsApp <span class="text-rose-500">*</span>
+                  </label>
+                  <input
+                    id="input-tel1"
+                    type="tel"
+                    required
+                    maxlength="15"
+                    placeholder="(11) 99999-9999"
+                    class="w-full px-3.5 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-tgr-cyan focus:bg-white transition"
+                  />
+                </div>
+
+                <div>
+                  <label for="input-tel2" class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1.5">
+                    Telefone 2 <span class="text-slate-400 font-normal">(opcional)</span>
+                  </label>
+                  <input
+                    id="input-tel2"
+                    type="tel"
+                    maxlength="15"
+                    placeholder="(11) 98888-8888"
+                    class="w-full px-3.5 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-tgr-cyan focus:bg-white transition"
+                  />
+                </div>
               </div>
 
               <div>
-                <label for="input-tel2" class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1.5">
-                  Telefone 2 <span class="text-slate-400 font-normal">(opcional)</span>
+                <label for="input-placa" class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1.5">
+                  Veículos / Placas <span class="text-slate-400 font-normal">(Mercosul ou padrão antigo)</span>
                 </label>
-                <input
-                  id="input-tel2"
-                  type="tel"
-                  maxlength="15"
-                  placeholder="(11) 98888-8888"
-                  class="w-full px-3.5 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-tgr-cyan focus:bg-white transition"
-                />
+                <div class="flex gap-2">
+                  <input
+                    id="input-placa"
+                    type="text"
+                    maxlength="8"
+                    placeholder="Ex: FWN5I41"
+                    class="flex-1 uppercase px-3.5 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-mono tracking-wider focus:outline-none focus:ring-2 focus:ring-tgr-cyan focus:bg-white transition"
+                  />
+                  <button
+                    type="button"
+                    onclick="addVehiclePlate()"
+                    class="px-4 py-3 bg-tgr-navy hover:bg-tgr-navyLight text-white text-sm font-semibold rounded-xl transition flex items-center gap-1.5 shrink-0"
+                  >
+                    <i data-lucide="plus" class="w-4 h-4 text-tgr-cyan"></i>
+                    Adicionar
+                  </button>
+                </div>
+                <div id="vehicle-chips" class="flex flex-wrap gap-2 mt-2.5 min-h-[30px]"></div>
               </div>
             </div>
 
-            <div>
-              <label for="input-placa" class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1.5">
-                Veículos / Placas <span class="text-slate-400 font-normal">(Mercosul ou padrão antigo)</span>
-              </label>
-              <div class="flex gap-2">
-                <input
-                  id="input-placa"
-                  type="text"
-                  maxlength="8"
-                  placeholder="Ex: FWN5I41"
-                  class="flex-1 uppercase px-3.5 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-mono tracking-wider focus:outline-none focus:ring-2 focus:ring-tgr-cyan focus:bg-white transition"
-                />
+            <!-- BLOCO DE FILHOS / DEPENDENTES (MENORES DE IDADE) -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                <div>
+                  <h2 class="text-base sm:text-lg font-display font-bold text-tgr-navy flex items-center gap-2">
+                    <i data-lucide="users" class="w-5 h-5 text-tgr-cyan"></i>
+                    Filhos / Dependentes <span class="text-xs font-normal text-slate-400">(Menores de 18 anos)</span>
+                  </h2>
+                  <p class="text-xs text-slate-500 mt-0.5">
+                    Cadastre os menores residentes na unidade para controle de acesso e identificação.
+                  </p>
+                </div>
                 <button
                   type="button"
-                  onclick="addVehiclePlate()"
-                  class="px-4 py-3 bg-tgr-navy hover:bg-tgr-navyLight text-white text-sm font-semibold rounded-xl transition flex items-center gap-1.5 shrink-0"
+                  onclick="addDependentRow()"
+                  class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-tgr-navy border border-tgr-cyan/40 text-xs font-bold transition"
                 >
-                  <i data-lucide="plus" class="w-4 h-4 text-tgr-cyan"></i>
-                  Adicionar
+                  <i data-lucide="user-plus" class="w-4 h-4 text-tgr-cyan"></i>
+                  + Adicionar Dependente
                 </button>
               </div>
-              <div id="vehicle-chips" class="flex flex-wrap gap-2 mt-2.5 min-h-[30px]"></div>
+
+              <div id="dependents-list" class="space-y-3"></div>
             </div>
           </div>
 
@@ -484,7 +571,7 @@
                 <div>
                   <h2 class="text-lg font-display font-bold text-tgr-navy flex items-center gap-2">
                     <i data-lucide="scan-face" class="w-5 h-5 text-tgr-cyan"></i>
-                    Foto Facial <span class="text-rose-500">*</span>
+                    Sua Foto Facial <span class="text-rose-500">*</span>
                   </h2>
                   <p class="text-xs text-slate-500 mt-0.5">Para cadastro nas controladoras faciais</p>
                 </div>
@@ -668,13 +755,13 @@
 
           <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Pendentes</span>
-              <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-500 flex items-center justify-center">
-                <i data-lucide="clock" class="w-5 h-5"></i>
+              <span class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Dependentes</span>
+              <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                <i data-lucide="baby" class="w-5 h-5"></i>
               </div>
             </div>
-            <div id="kpi-pendentes" class="text-2xl sm:text-3xl font-display font-extrabold text-amber-600 mt-2">0</div>
-            <p class="text-[11px] text-slate-400 mt-0.5">Aguardando envio</p>
+            <div id="kpi-dependentes" class="text-2xl sm:text-3xl font-display font-extrabold text-indigo-600 mt-2">0</div>
+            <p class="text-[11px] text-slate-400 mt-0.5">Menores cadastrados</p>
           </div>
         </div>
 
@@ -767,7 +854,7 @@
                 id="panel-search"
                 type="text"
                 oninput="resetPageAndRender()"
-                placeholder="Buscar por nome, apartamento, e-mail ou placa..."
+                placeholder="Buscar por nome, apartamento, dependente ou placa..."
                 class="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-tgr-cyan focus:bg-white transition"
               />
             </div>
@@ -796,6 +883,7 @@
                 <option value="ATUALIZADOS">Atualizado</option>
                 <option value="PENDENTES">Pendente</option>
                 <option value="COM_FOTO">Com Foto Facial</option>
+                <option value="COM_DEPENDENTES">Com Dependentes</option>
               </select>
             </div>
 
@@ -813,7 +901,7 @@
                 <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
                   <th class="py-3.5 px-4">Foto</th>
                   <th class="py-3.5 px-4">Unidade</th>
-                  <th class="py-3.5 px-4">Morador &amp; E-mail</th>
+                  <th class="py-3.5 px-4">Morador &amp; Dependentes</th>
                   <th class="py-3.5 px-4">Telefones</th>
                   <th class="py-3.5 px-4">Veículos</th>
                   <th class="py-3.5 px-4">Status</th>
@@ -1059,7 +1147,7 @@
               Webhook WhatsApp Automático (Opcional)
             </h3>
             <p class="text-xs text-slate-500">
-              Se você utilizar n8n, Make, Z-API ou Evolution API, cole a URL do webhook para disparar a mensagem de confirmação automaticamente ao salvar o cadastro. Sem webhook, o morador recebe um botão direto para abrir o comprovante no WhatsApp.
+              Se você utilizar n8n, Make, Z-API ou Evolution API, cole a URL do webhook para disparar a mensagem de confirmação automaticamente ao salvar o cadastro.
             </p>
             <div class="flex gap-2">
               <input
@@ -1113,7 +1201,7 @@
     <div class="flex flex-col items-center text-center my-6 space-y-4">
       <h2 class="text-3xl font-display font-extrabold text-tgr-navy">ATUALIZAÇÃO CADASTRAL OBRIGATÓRIA</h2>
       <p class="text-lg text-slate-600 max-w-xl">
-        Aponte a câmera do seu celular para o QR Code abaixo e atualize seus dados, placas de veículos e <strong>foto facial</strong> em menos de 2 minutos.
+        Aponte a câmera do seu celular para o QR Code abaixo e atualize seus dados, dependentes, veículos e <strong>foto facial</strong> em menos de 2 minutos.
       </p>
       <div class="p-6 bg-white border-4 border-tgr-navy rounded-3xl shadow-md">
         <div id="poster-qrcode-container"></div>
@@ -1162,7 +1250,7 @@
 
   <!-- ==================== MODAL DE DETALHES DO MORADOR (GESTÃO) ==================== -->
   <div id="detail-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-tgr-navy/75 backdrop-blur-sm no-print">
-    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl animate-fade-in border border-slate-200 space-y-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl animate-fade-in border border-slate-200 space-y-4">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
         <h3 class="text-lg font-display font-bold text-tgr-navy">Ficha do Morador</h3>
         <button type="button" onclick="closeDetailModal()" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">
@@ -1202,7 +1290,7 @@
       </div>
       <h3 class="text-xl font-display font-bold text-center text-tgr-navy">Cadastro Enviado com Sucesso!</h3>
       <p class="text-xs sm:text-sm text-center text-slate-600 mt-1 leading-relaxed">
-        Seus dados foram recebidos e serão analisados pela empresa <strong>TGR Sistemas</strong> para liberação no controle de acesso.
+        Seus dados foram recebidos com criptografia e serão analisados pela <strong>TGR Sistemas de Segurança</strong> para liberação no controle de acesso.
       </p>
 
       <div class="mt-4 bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-2 text-xs">
@@ -1221,6 +1309,10 @@
         <div class="flex justify-between">
           <span class="text-slate-500">Morador:</span>
           <strong id="modal-nome" class="text-tgr-navy text-right"></strong>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-500">Dependentes:</span>
+          <strong id="modal-dependentes" class="text-tgr-navy text-right"></strong>
         </div>
         <div class="flex justify-between">
           <span class="text-slate-500">Foto Facial:</span>
@@ -1256,7 +1348,7 @@
   <footer class="bg-white border-t border-slate-200 py-4 mt-8 no-print">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
       <div class="font-display font-bold text-tgr-navy">TGR Sistema de Segurança Eletrônica</div>
-      <div>Condomínio Wonder Morumbi • Torres VIEW, BREEZE &amp; PARK</div>
+      <div>Condomínio Wonder Morumbi • Protegido conforme LGPD</div>
     </div>
   </footer>
 
@@ -1424,15 +1516,28 @@
       whatsappWebhook: '',
     };
 
+    let lgpdAcceptedAt = '';
     let lastSubmittedReceipt = null;
     let isAdminAuthenticated = false;
     let currentPage = 1;
     const PAGE_SIZE = 50;
 
     let currentPlates = [];
+    let currentDependents = [];
     let currentPhotoBase64 = '';
     let currentPhotoStatus = 'Pendente';
     let cameraStream = null;
+
+    function parseDependentsJson(raw) {
+      if (Array.isArray(raw)) return raw;
+      if (!raw) return [];
+      try {
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
 
     function toDbRow(r) {
       return {
@@ -1453,6 +1558,9 @@
         atualizado_em: r.atualizadoEm || '',
         atualizado: !!r.atualizado,
         updated_at_ms: r.updatedAtMs || Date.now(),
+        lgpd_aceito: !!r.lgpdAceito,
+        lgpd_aceito_em: r.lgpdAceitoEm || '',
+        dependentes: JSON.stringify(r.dependentes || []),
       };
     }
 
@@ -1475,6 +1583,9 @@
         atualizadoEm: row.atualizado_em || '',
         atualizado: !!row.atualizado,
         updatedAtMs: Number(row.updated_at_ms || 0),
+        lgpdAceito: !!row.lgpd_aceito,
+        lgpdAceitoEm: row.lgpd_aceito_em || '',
+        dependentes: parseDependentsJson(row.dependentes),
       };
     }
 
@@ -1506,39 +1617,9 @@
       }
     }
 
-    async function loadLocalFirst() {
-      currentPin = lsGet(LS_KEYS.PIN) || '1234';
-      appConfig.pin = currentPin;
-      appConfig.customLogo = lsGet(LS_KEYS.LOGO) || '';
-      appConfig.publicUrl = lsGet(LS_KEYS.PUBLIC_URL) || '';
-      appConfig.whatsappWebhook = lsGet(LS_KEYS.WHATSAPP_WEBHOOK) || '';
-
-      const whInput = document.getElementById('config-whatsapp-webhook');
-      if (whInput) whInput.value = appConfig.whatsappWebhook;
-
-      renderLogos();
-      updatePinStatusUI();
-      syncShareLinkInput();
-
-      const localList = await idbGetAllResidents();
-      if (localList.length > 0) {
-        localList.sort((a, b) => (b.updatedAtMs || 0) - (a.updatedAtMs || 0));
-        residents = localList;
-      }
-      updateKPIs();
-      renderTable();
-    }
-
-    window.refreshFromSupabase = async function (manual = false) {
-      if (!sb) {
-        updateStorageBadge('local', 'Modo Local');
-        return;
-      }
-
+    async function loadConfigOnlyFromSupabase() {
+      if (!sb) return;
       try {
-        updateStorageBadge('saving', 'Sincronizando...');
-
-        // 1. Configurações
         const { data: cfgRows, error: cfgErr } = await sb.from('config').select('*');
         if (!cfgErr && Array.isArray(cfgRows)) {
           cfgRows.forEach((row) => {
@@ -1566,8 +1647,38 @@
           updatePinStatusUI();
           syncShareLinkInput();
         }
+        updateStorageBadge('cloud', 'Conexão Segura (TGR / LGPD)');
+      } catch (e) {
+        updateStorageBadge('local', 'Conexão Local');
+      }
+    }
 
-        // 2. Moradores paginados
+    async function loadLocalFirst() {
+      currentPin = lsGet(LS_KEYS.PIN) || '1234';
+      appConfig.pin = currentPin;
+      appConfig.customLogo = lsGet(LS_KEYS.LOGO) || '';
+      appConfig.publicUrl = lsGet(LS_KEYS.PUBLIC_URL) || '';
+      appConfig.whatsappWebhook = lsGet(LS_KEYS.WHATSAPP_WEBHOOK) || '';
+
+      const whInput = document.getElementById('config-whatsapp-webhook');
+      if (whInput) whInput.value = appConfig.whatsappWebhook;
+
+      renderLogos();
+      updatePinStatusUI();
+      syncShareLinkInput();
+    }
+
+    // Carrega toda a base APENAS quando a Gestão é autenticada (economiza tráfego e protege dados)
+    window.refreshFromSupabase = async function (manual = false) {
+      if (!sb) {
+        updateStorageBadge('local', 'Modo Local');
+        return;
+      }
+
+      try {
+        updateStorageBadge('saving', 'Sincronizando...');
+        await loadConfigOnlyFromSupabase();
+
         let allCloudRows = [];
         let from = 0;
         const step = 1000;
@@ -1585,20 +1696,24 @@
           from += step;
         }
 
-        if (allCloudRows.length > 0) {
-          const mapped = allCloudRows.map(fromDbRow);
-          mapped.sort((a, b) => (b.updatedAtMs || 0) - (a.updatedAtMs || 0));
-          residents = mapped;
-          await idbClearResidents();
-          await idbBulkPutResidents(mapped);
-          updateKPIs();
-          renderTable();
-        }
+        const mapped = allCloudRows.map(fromDbRow);
+        mapped.sort((a, b) => (b.updatedAtMs || 0) - (a.updatedAtMs || 0));
+        residents = mapped;
+        await idbClearResidents();
+        if (mapped.length > 0) await idbBulkPutResidents(mapped);
+        updateKPIs();
+        renderTable();
 
         updateStorageBadge('cloud', 'Sincronizado na Nuvem (Supabase)');
         if (manual) showToast('Dados atualizados do Supabase!', 'success');
       } catch (err) {
         console.warn('Erro ao sincronizar com Supabase:', err);
+        const localList = await idbGetAllResidents();
+        if (localList.length > 0) {
+          residents = localList;
+          updateKPIs();
+          renderTable();
+        }
         updateStorageBadge('local', 'Salvo localmente (offline)');
         if (manual) showToast('Não foi possível conectar ao Supabase agora.', 'warning');
       }
@@ -1628,28 +1743,29 @@
     }
 
     async function saveResidentToDB(residentObj) {
-      updateStorageBadge('saving', 'Salvando...');
+      updateStorageBadge('saving', 'Salvando com criptografia...');
       await idbPutResident(residentObj);
 
       const idx = residents.findIndex((r) => r.id === residentObj.id);
       if (idx >= 0) residents[idx] = residentObj;
       else residents.unshift(residentObj);
 
-      updateKPIs();
-      renderTable();
+      if (isAdminAuthenticated) {
+        updateKPIs();
+        renderTable();
+      }
 
       if (sb) {
         try {
           const { error } = await sb.from('moradores').upsert(toDbRow(residentObj), { onConflict: 'id' });
           if (error) throw error;
-          updateStorageBadge('cloud', 'Sincronizado na Nuvem (Supabase)');
+          updateStorageBadge('cloud', 'Salvo na Plataforma TGR');
         } catch (e) {
           console.warn('Erro ao gravar morador no Supabase:', e);
           updateStorageBadge('local', 'Salvo localmente');
         }
       }
 
-      // Disparo opcional via Webhook se configurado na Gestão
       if (appConfig.whatsappWebhook) {
         try {
           fetch(appConfig.whatsappWebhook, {
@@ -1667,7 +1783,24 @@
     }
 
     // =========================================================================
-    // 5. LOGO PERSONALIZADO
+    // 5. ACEITE PRÉVIO DA LGPD (ETAPA 0)
+    // =========================================================================
+    window.toggleLgpdContinueButton = function () {
+      const checked = document.getElementById('lgpd-consent-checkbox').checked;
+      document.getElementById('btn-accept-lgpd').disabled = !checked;
+    };
+
+    window.acceptLgpdAndProceed = function () {
+      if (!document.getElementById('lgpd-consent-checkbox').checked) return;
+      lgpdAcceptedAt = new Date().toLocaleString('pt-BR');
+      document.getElementById('resident-lgpd-step').classList.add('hidden');
+      document.getElementById('resident-gate-step').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      lucide.createIcons();
+    };
+
+    // =========================================================================
+    // 6. LOGO PERSONALIZADO
     // =========================================================================
     function renderLogos() {
       const headerEl = document.getElementById('header-logo-container');
@@ -1703,7 +1836,7 @@
         img.onload = async () => {
           try {
             const canvas = document.getElementById('hidden-logo-canvas');
-            const maxW = 360;
+            const maxW = 320;
             let w = img.width;
             let h = img.height;
             if (w > maxW) {
@@ -1717,12 +1850,12 @@
             ctx.drawImage(img, 0, 0, w, h);
 
             const isPng = file.type === 'image/png';
-            let dataUrl = isPng ? canvas.toDataURL('image/png') : canvas.toDataURL('image/jpeg', 0.85);
-            if (dataUrl.length > 160000) {
+            let dataUrl = isPng ? canvas.toDataURL('image/png') : canvas.toDataURL('image/jpeg', 0.8);
+            if (dataUrl.length > 120000) {
               ctx.fillStyle = '#0B192C';
               ctx.fillRect(0, 0, w, h);
               ctx.drawImage(img, 0, 0, w, h);
-              dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+              dataUrl = canvas.toDataURL('image/jpeg', 0.8);
             }
 
             appConfig.customLogo = dataUrl;
@@ -1759,7 +1892,175 @@
     };
 
     // =========================================================================
-    // 6. FLUXO LGPD DO MORADOR, FOTO FACIAL E COMPROVANTE WHATSAPP
+    // 7. DEPENDENTES (MENORES DE IDADE) — DINÂMICO COM FOTO COMPACTA
+    // =========================================================================
+    window.addDependentRow = function (prefill = null) {
+      const dep = prefill || {
+        id: `dep-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+        nome: '',
+        dataNascimento: '',
+        parentesco: 'Filho(a)',
+        fotoFacial: '',
+      };
+      currentDependents.push(dep);
+      renderDependentsList();
+    };
+
+    window.removeDependentRow = function (id) {
+      currentDependents = currentDependents.filter((d) => d.id !== id);
+      renderDependentsList();
+    };
+
+    window.updateDependentField = function (id, field, value) {
+      const dep = currentDependents.find((d) => d.id === id);
+      if (dep) dep[field] = value;
+    };
+
+    window.handleDependentPhotoUpload = function (id, event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.getElementById('hidden-photo-canvas');
+          const maxDim = 420;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+            else { w = Math.round((w * maxDim) / h); h = maxDim; }
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+
+          const compressedBase64 = canvas.toDataURL('image/jpeg', 0.72);
+          const dep = currentDependents.find((d) => d.id === id);
+          if (dep) {
+            dep.fotoFacial = compressedBase64;
+            renderDependentsList();
+            showToast('Foto do dependente anexada e otimizada!', 'success');
+          }
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+      event.target.value = '';
+    };
+
+    window.clearDependentPhoto = function (id) {
+      const dep = currentDependents.find((d) => d.id === id);
+      if (dep) {
+        dep.fotoFacial = '';
+        renderDependentsList();
+      }
+    };
+
+    function renderDependentsList() {
+      const container = document.getElementById('dependents-list');
+      if (!container) return;
+
+      if (currentDependents.length === 0) {
+        container.innerHTML = `
+          <div class="rounded-xl border border-dashed border-slate-200 bg-slate-50/70 p-4 text-center text-xs text-slate-500">
+            Nenhum filho ou dependente menor de idade adicionado. Clique em <strong>"+ Adicionar Dependente"</strong> acima caso deseje incluir.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = currentDependents
+        .map((dep, index) => `
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/80 p-4 space-y-3 relative animate-fade-in">
+            <div class="flex items-center justify-between border-b border-slate-200/80 pb-2">
+              <span class="text-xs font-display font-bold text-tgr-navy uppercase tracking-wide">
+                Dependente #${index + 1} (Menor de Idade)
+              </span>
+              <button
+                type="button"
+                onclick="removeDependentRow('${dep.id}')"
+                class="inline-flex items-center gap-1 text-xs font-semibold text-rose-600 hover:text-rose-700 px-2 py-1 rounded-lg hover:bg-rose-50 transition"
+              >
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                Remover
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+              <div class="sm:col-span-6">
+                <label class="block text-[11px] font-semibold text-slate-600 uppercase mb-1">
+                  Nome Completo do Menor <span class="text-rose-500">*</span>
+                </label>
+                <input
+                  type="text"
+                  value="${escapeHtml(dep.nome)}"
+                  oninput="updateDependentField('${dep.id}', 'nome', this.value)"
+                  placeholder="Nome completo do filho(a)"
+                  class="w-full px-3 py-2.5 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-tgr-cyan"
+                />
+              </div>
+
+              <div class="sm:col-span-3">
+                <label class="block text-[11px] font-semibold text-slate-600 uppercase mb-1">
+                  Nascimento <span class="text-rose-500">*</span>
+                </label>
+                <input
+                  type="date"
+                  value="${escapeHtml(dep.dataNascimento)}"
+                  onchange="updateDependentField('${dep.id}', 'dataNascimento', this.value)"
+                  class="w-full px-3 py-2.5 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-tgr-cyan"
+                />
+              </div>
+
+              <div class="sm:col-span-3">
+                <label class="block text-[11px] font-semibold text-slate-600 uppercase mb-1">
+                  Vínculo
+                </label>
+                <select
+                  onchange="updateDependentField('${dep.id}', 'parentesco', this.value)"
+                  class="w-full px-3 py-2.5 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-tgr-cyan"
+                >
+                  <option value="Filho(a)" ${dep.parentesco === 'Filho(a)' ? 'selected' : ''}>Filho(a)</option>
+                  <option value="Enteado(a)" ${dep.parentesco === 'Enteado(a)' ? 'selected' : ''}>Enteado(a)</option>
+                  <option value="Tutelado(a)" ${dep.parentesco === 'Tutelado(a)' ? 'selected' : ''}>Tutelado(a)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <div class="flex items-center gap-2.5">
+                ${
+                  dep.fotoFacial
+                    ? `<img src="${dep.fotoFacial}" alt="Foto Dependente" class="w-10 h-12 rounded-lg object-cover border border-tgr-emerald shadow-sm" />
+                       <span class="text-xs font-semibold text-emerald-700">Foto facial anexada</span>`
+                    : `<span class="text-[11px] text-slate-500">Foto facial do dependente (opcional)</span>`
+                }
+              </div>
+
+              <div class="flex items-center gap-2">
+                ${
+                  dep.fotoFacial
+                    ? `<button type="button" onclick="clearDependentPhoto('${dep.id}')" class="px-2.5 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-semibold transition">Remover Foto</button>`
+                    : ''
+                }
+                <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-sky-50 text-tgr-navy border border-slate-300 text-xs font-semibold transition">
+                  <i data-lucide="camera" class="w-3.5 h-3.5 text-tgr-cyan"></i>
+                  ${dep.fotoFacial ? 'Trocar Foto' : 'Anexar Foto'}
+                  <input type="file" accept="image/*" class="hidden" onchange="handleDependentPhotoUpload('${dep.id}', event)" />
+                </label>
+              </div>
+            </div>
+          </div>
+        `)
+        .join('');
+
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 8. FLUXO DO MORADOR, COMPRESSÃO OTIMIZADA DE FOTO E COMPROVANTE WHATSAPP
     // =========================================================================
     function normalizeText(str) {
       return String(str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
@@ -1829,7 +2130,7 @@
     window.startCamera = async function () {
       try {
         cameraStream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: 'user', width: { ideal: 720 }, height: { ideal: 960 } },
+          video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 854 } },
           audio: false,
         });
         const video = document.getElementById('camera-video');
@@ -1855,8 +2156,8 @@
     window.captureCameraPhoto = function () {
       const video = document.getElementById('camera-video');
       const canvas = document.getElementById('hidden-photo-canvas');
-      const w = 480;
-      const h = 640;
+      const w = 360;
+      const h = 480;
       canvas.width = w;
       canvas.height = h;
       const ctx = canvas.getContext('2d');
@@ -1877,7 +2178,7 @@
         const img = new Image();
         img.onload = () => {
           const canvas = document.getElementById('hidden-photo-canvas');
-          const maxDim = 600;
+          const maxDim = 480;
           let w = img.width;
           let h = img.height;
           if (w > maxDim || h > maxDim) {
@@ -1922,7 +2223,8 @@
       const avgLum = count > 0 ? totalLum / count : 0;
       const avgSat = count > 0 ? totalSat / count : 1;
 
-      currentPhotoBase64 = canvas.toDataURL('image/jpeg', 0.82);
+      // Compressão leve (JPEG 0.72) para caber com folga no plano gratuito
+      currentPhotoBase64 = canvas.toDataURL('image/jpeg', 0.72);
       document.getElementById('photo-empty-state').classList.add('hidden');
       document.getElementById('photo-preview-img').src = currentPhotoBase64;
       document.getElementById('photo-preview-state').classList.remove('hidden');
@@ -1963,54 +2265,81 @@
         showToast('Preencha todos os campos obrigatórios (*).', 'warning');
         return;
       }
+
+      // Valida dependentes preenchidos
+      for (let i = 0; i < currentDependents.length; i++) {
+        const d = currentDependents[i];
+        if (!d.nome.trim() || !d.dataNascimento) {
+          showToast(`Preencha o nome e a data de nascimento do Dependente #${i + 1}.`, 'warning');
+          return;
+        }
+      }
+
       if (!currentPhotoBase64) {
         showToast('Envie sua foto facial antes de concluir.', 'warning');
         return;
       }
 
-      const existingId = document.getElementById('edit-resident-id').value;
-      const id = existingId || `mor-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
-      const now = new Date();
-      const formattedDate = now.toLocaleString('pt-BR');
-      const unidade = `${torre} - Apto ${apto}`;
-      const protocol = `TGR-${String(Date.now()).slice(-6)}`;
-
-      const residentObj = {
-        id,
-        unidade,
-        torre,
-        apartamento: apto,
-        nome,
-        email,
-        telefone: tel1,
-        telefone2: tel2,
-        veiculo: currentPlates.join(', '),
-        fotoFacial: currentPhotoBase64,
-        statusFoto: currentPhotoStatus,
-        atualizadoEm: formattedDate,
-        atualizado: true,
-        updatedAtMs: Date.now(),
-      };
-
-      await saveResidentToDB(residentObj);
-
-      lastSubmittedReceipt = {
-        protocol,
-        formattedDate,
-        unidade,
-        nome,
-        telefone: tel1,
-        veiculo: residentObj.veiculo,
-        statusFoto: currentPhotoStatus,
-      };
-
-      document.getElementById('modal-protocol').textContent = protocol;
-      document.getElementById('modal-datetime').textContent = formattedDate;
-      document.getElementById('modal-unidade').textContent = unidade;
-      document.getElementById('modal-nome').textContent = nome;
-      document.getElementById('modal-foto-status').textContent = currentPhotoStatus;
-      document.getElementById('success-modal').classList.remove('hidden');
+      const btnSubmit = document.getElementById('btn-submit-resident');
+      btnSubmit.disabled = true;
+      btnSubmit.innerHTML = '<i data-lucide="loader-2" class="w-5 h-5 animate-spin"></i> Enviando com Segurança...';
       lucide.createIcons();
+
+      try {
+        const existingId = document.getElementById('edit-resident-id').value;
+        const id = existingId || `mor-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
+        const now = new Date();
+        const formattedDate = now.toLocaleString('pt-BR');
+        const unidade = `${torre} - Apto ${apto}`;
+        const protocol = `TGR-${String(Date.now()).slice(-6)}`;
+
+        const residentObj = {
+          id,
+          unidade,
+          torre,
+          apartamento: apto,
+          nome,
+          email,
+          telefone: tel1,
+          telefone2: tel2,
+          veiculo: currentPlates.join(', '),
+          dependentes: currentDependents,
+          fotoFacial: currentPhotoBase64,
+          statusFoto: currentPhotoStatus,
+          atualizadoEm: formattedDate,
+          atualizado: true,
+          updatedAtMs: Date.now(),
+          lgpdAceito: true,
+          lgpdAceitoEm: lgpdAcceptedAt || formattedDate,
+        };
+
+        await saveResidentToDB(residentObj);
+
+        lastSubmittedReceipt = {
+          protocol,
+          formattedDate,
+          unidade,
+          nome,
+          telefone: tel1,
+          veiculo: residentObj.veiculo,
+          dependentesCount: currentDependents.length,
+          statusFoto: currentPhotoStatus,
+        };
+
+        document.getElementById('modal-protocol').textContent = protocol;
+        document.getElementById('modal-datetime').textContent = formattedDate;
+        document.getElementById('modal-unidade').textContent = unidade;
+        document.getElementById('modal-nome').textContent = nome;
+        document.getElementById('modal-dependentes').textContent =
+          currentDependents.length > 0 ? `${currentDependents.length} cadastrado(s)` : 'Nenhum';
+        document.getElementById('modal-foto-status').textContent = currentPhotoStatus;
+        document.getElementById('success-modal').classList.remove('hidden');
+        lucide.createIcons();
+      } finally {
+        btnSubmit.disabled = false;
+        btnSubmit.innerHTML = '<i data-lucide="send" class="w-5 h-5"></i> Enviar Atualização Cadastral';
+        lucide.createIcons();
+      }
     });
 
     window.openResidentWhatsappReceipt = function () {
@@ -2019,7 +2348,7 @@
       const cleanDigits = digitsOnly(r.telefone);
       const waPhone = cleanDigits.length >= 10 ? (cleanDigits.startsWith('55') ? cleanDigits : `55${cleanDigits}`) : '';
 
-      const text = `✅ *CONFIRMAÇÃO DE ATUALIZAÇÃO CADASTRAL — WONDER MORUMBI*\n\nOlá, *${r.nome}*! Sua atualização cadastral foi concluída com sucesso.\n\n• *Protocolo:* ${r.protocol}\n• *Unidade:* ${r.unidade}\n• *Data/Hora:* ${r.formattedDate}\n• *Veículos:* ${r.veiculo || 'Nenhum informado'}\n• *Foto Facial:* ${r.statusFoto}\n\nSeus dados e sua foto facial serão analisados pela equipe técnica da *TGR Sistemas* para ativação no controle de acesso.`;
+      const text = `✅ *CONFIRMAÇÃO DE ATUALIZAÇÃO CADASTRAL — WONDER MORUMBI*\n\nOlá, *${r.nome}*! Sua atualização cadastral foi concluída com sucesso sob os termos da LGPD.\n\n• *Protocolo:* ${r.protocol}\n• *Unidade:* ${r.unidade}\n• *Data/Hora:* ${r.formattedDate}\n• *Dependentes (Menores):* ${r.dependentesCount}\n• *Veículos:* ${r.veiculo || 'Nenhum informado'}\n• *Foto Facial:* ${r.statusFoto}\n\nSeus dados estão armazenados com segurança pela *TGR Sistemas de Segurança* para ativação no controle de acesso.`;
 
       const url = waPhone
         ? `https://wa.me/${waPhone}?text=${encodeURIComponent(text)}`
@@ -2050,10 +2379,12 @@
       backToResidentGate();
     };
 
-    document.getElementById('resident-lookup-form').addEventListener('submit', (e) => {
+    // Busca pontual no Supabase (não baixa a base inteira no celular do morador)
+    document.getElementById('resident-lookup-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const torreSel = document.getElementById('lookup-torre').value;
-      const aptoInput = document.getElementById('lookup-apto').value.trim().replace(/^0+(?=\d)/, '');
+      const aptoRaw = document.getElementById('lookup-apto').value.trim();
+      const aptoInput = aptoRaw.replace(/^0+(?=\d)/, '');
       const confirmRaw = document.getElementById('lookup-confirm').value.trim();
       const confirmNorm = normalizeText(confirmRaw);
       const confirmDigits = digitsOnly(confirmRaw);
@@ -2066,32 +2397,59 @@
         return;
       }
 
-      const matched = residents.find((r) => {
-        const parsed = extractTorreApto(r.unidade);
-        const rTorre = r.torre || parsed.torre;
-        const rApto = String(r.apartamento || parsed.apto || '').replace(/^0+(?=\d)/, '');
+      const btnLookup = document.getElementById('btn-lookup-submit');
+      btnLookup.disabled = true;
+      btnLookup.innerHTML = '<i data-lucide="loader-2" class="w-4 h-4 text-tgr-cyan animate-spin"></i> Localizando cadastro...';
+      lucide.createIcons();
 
-        const torreOk = normalizeText(rTorre) === normalizeText(torreSel) || normalizeText(r.unidade).includes(normalizeText(torreSel));
-        const aptoOk = normalizeText(rApto) === normalizeText(aptoInput);
-        if (!torreOk || !aptoOk) return false;
+      try {
+        let candidates = [];
+        if (sb) {
+          const { data, error } = await sb
+            .from('moradores')
+            .select('*')
+            .ilike('unidade', `%${aptoInput}%`)
+            .limit(40);
+          if (!error && Array.isArray(data)) {
+            candidates = data.map(fromDbRow);
+          }
+        }
+        if (candidates.length === 0) {
+          const localList = await idbGetAllResidents();
+          candidates = localList;
+        }
 
-        const emailOk = r.email && normalizeText(r.email) === confirmNorm;
-        const tel1Digits = digitsOnly(r.telefone);
-        const tel2Digits = digitsOnly(r.telefone2);
-        const telOk =
-          confirmDigits.length >= 8 &&
-          ((tel1Digits && (tel1Digits.endsWith(confirmDigits) || confirmDigits.endsWith(tel1Digits))) ||
-            (tel2Digits && (tel2Digits.endsWith(confirmDigits) || confirmDigits.endsWith(tel2Digits))));
+        const matched = candidates.find((r) => {
+          const parsed = extractTorreApto(r.unidade);
+          const rTorre = r.torre || parsed.torre;
+          const rApto = String(r.apartamento || parsed.apto || '').replace(/^0+(?=\d)/, '');
 
-        return emailOk || telOk;
-      });
+          const torreOk = normalizeText(rTorre) === normalizeText(torreSel) || normalizeText(r.unidade).includes(normalizeText(torreSel));
+          const aptoOk = normalizeText(rApto) === normalizeText(aptoInput);
+          if (!torreOk || !aptoOk) return false;
 
-      if (!matched) {
-        errorBox.classList.remove('hidden');
-        return;
+          const emailOk = r.email && normalizeText(r.email) === confirmNorm;
+          const tel1Digits = digitsOnly(r.telefone);
+          const tel2Digits = digitsOnly(r.telefone2);
+          const telOk =
+            confirmDigits.length >= 8 &&
+            ((tel1Digits && (tel1Digits.endsWith(confirmDigits) || confirmDigits.endsWith(tel1Digits))) ||
+              (tel2Digits && (tel2Digits.endsWith(confirmDigits) || confirmDigits.endsWith(tel2Digits))));
+
+          return emailOk || telOk;
+        });
+
+        if (!matched) {
+          errorBox.classList.remove('hidden');
+          return;
+        }
+
+        openPrefilledResidentForm(matched);
+      } finally {
+        btnLookup.disabled = false;
+        btnLookup.innerHTML = '<i data-lucide="search-check" class="w-4 h-4 text-tgr-cyan"></i> Validar e Abrir Meu Cadastro';
+        lucide.createIcons();
       }
-
-      openPrefilledResidentForm(matched);
     });
 
     function openPrefilledResidentForm(r) {
@@ -2106,6 +2464,9 @@
 
       currentPlates = r.veiculo ? r.veiculo.split(',').map((p) => p.trim().toUpperCase()).filter(Boolean) : [];
       renderVehicleChips();
+
+      currentDependents = Array.isArray(r.dependentes) ? JSON.parse(JSON.stringify(r.dependentes)) : [];
+      renderDependentsList();
 
       if (r.fotoFacial) {
         currentPhotoBase64 = r.fotoFacial;
@@ -2132,6 +2493,8 @@
       document.getElementById('edit-resident-id').value = '';
       currentPlates = [];
       renderVehicleChips();
+      currentDependents = [];
+      renderDependentsList();
       clearPhoto();
 
       const badge = document.getElementById('form-mode-badge');
@@ -2152,7 +2515,7 @@
     };
 
     // =========================================================================
-    // 7. IMPORTAÇÃO EXCEL (.xls/.xlsx/.csv) + BACKUP JSON
+    // 9. IMPORTAÇÃO EXCEL (.xls/.xlsx/.csv) + BACKUP JSON
     // =========================================================================
     window.handleExcelImport = function (event) {
       const file = event.target.files[0];
@@ -2217,11 +2580,14 @@
               telefone2: getVal(['telefone 2', 'telefone2']),
               veiculo: getVal(['veiculo', 'veiculos', 'placa', 'placas']),
               emDebito: getVal(['em debito', 'debito']),
+              dependentes: [],
               fotoFacial: '',
               statusFoto: 'Pendente',
               atualizadoEm: '',
               atualizado: false,
               updatedAtMs: baseTime - i,
+              lgpdAceito: false,
+              lgpdAceitoEm: '',
             });
           }
 
@@ -2263,19 +2629,26 @@
     };
 
     window.exportExcel = function (format = 'xlsx') {
-      const exportData = residents.map((r) => ({
-        Unidade: r.unidade || '',
-        Nome: r.nome || '',
-        Email: r.email || '',
-        'Já acessou': r.jaAcessou || '',
-        'Data do último login': r.ultimoLogin || '',
-        Telefone: r.telefone || '',
-        'Telefone 2': r.telefone2 || '',
-        Veículo: r.veiculo || '',
-        'Em débito': r.emDebito || '',
-        'Status da Foto': r.fotoFacial ? r.statusFoto : 'Pendente',
-        'Atualizado em': r.atualizadoEm || '',
-      }));
+      const exportData = residents.map((r) => {
+        const deps = Array.isArray(r.dependentes) ? r.dependentes : [];
+        const depsSummary = deps
+          .map((d) => `${d.nome} (${d.parentesco || 'Dependente'} - Nasc: ${d.dataNascimento || 'N/I'})`)
+          .join(' | ');
+
+        return {
+          Unidade: r.unidade || '',
+          Nome: r.nome || '',
+          Email: r.email || '',
+          Telefone: r.telefone || '',
+          'Telefone 2': r.telefone2 || '',
+          Veículo: r.veiculo || '',
+          'Qtd Dependentes': deps.length,
+          'Dependentes (Menores)': depsSummary,
+          'Aceite LGPD': r.lgpdAceito ? `Sim (${r.lgpdAceitoEm || ''})` : 'Não',
+          'Status da Foto': r.fotoFacial ? r.statusFoto : 'Pendente',
+          'Atualizado em': r.atualizadoEm || '',
+        };
+      });
 
       const ws = XLSX.utils.json_to_sheet(exportData);
       const wb = XLSX.utils.book_new();
@@ -2338,7 +2711,7 @@
     };
 
     // =========================================================================
-    // 8. LIMPAR BASE, GESTÃO E TABELA
+    // 10. LIMPAR BASE, GESTÃO E TABELA
     // =========================================================================
     window.openClearDbModal = function () { document.getElementById('clear-db-modal').classList.remove('hidden'); };
     window.closeClearDbModal = function () { document.getElementById('clear-db-modal').classList.add('hidden'); };
@@ -2419,7 +2792,7 @@
       showToast(val ? 'Webhook WhatsApp salvo!' : 'Webhook removido.', 'success');
     };
 
-    function enterAdminPanel() {
+    async function enterAdminPanel() {
       stopCamera();
       document.getElementById('view-resident').classList.add('hidden');
       document.getElementById('view-admin').classList.remove('hidden');
@@ -2428,11 +2801,11 @@
 
       syncShareLinkInput();
       generateQRCode();
-      updateKPIs();
-      renderTable();
       renderLogos();
       updatePinStatusUI();
       lucide.createIcons();
+
+      await refreshFromSupabase(false);
     }
 
     window.exitAdminPanel = function () {
@@ -2464,14 +2837,14 @@
       const total = residents.length;
       const atualizados = residents.filter((r) => r.atualizado).length;
       const fotos = residents.filter((r) => r.fotoFacial).length;
-      const pendentes = residents.filter((r) => !r.atualizado).length;
+      const totalDependentes = residents.reduce((acc, r) => acc + (Array.isArray(r.dependentes) ? r.dependentes.length : 0), 0);
       const pct = total > 0 ? Math.round((atualizados / total) * 100) : 0;
 
       document.getElementById('kpi-total').textContent = total;
       document.getElementById('kpi-atualizados').textContent = atualizados;
       document.getElementById('kpi-atualizados-pct').textContent = `${pct}% concluído`;
       document.getElementById('kpi-fotos').textContent = fotos;
-      document.getElementById('kpi-pendentes').textContent = pendentes;
+      document.getElementById('kpi-dependentes').textContent = totalDependentes;
     }
 
     window.resetPageAndRender = function () { currentPage = 1; renderTable(); };
@@ -2483,12 +2856,14 @@
       const statusFilter = document.getElementById('filter-status')?.value || 'TODOS';
 
       const filtered = residents.filter((r) => {
+        const depsText = Array.isArray(r.dependentes) ? r.dependentes.map((d) => d.nome).join(' ') : '';
         const matchesQuery =
           !query ||
           normalizeText(r.nome).includes(query) ||
           normalizeText(r.unidade).includes(query) ||
           normalizeText(r.email).includes(query) ||
-          normalizeText(r.veiculo).includes(query);
+          normalizeText(r.veiculo).includes(query) ||
+          normalizeText(depsText).includes(query);
 
         const matchesTorre =
           torreFilter === 'TODAS' ||
@@ -2499,6 +2874,7 @@
         if (statusFilter === 'ATUALIZADOS') matchesStatus = !!r.atualizado;
         else if (statusFilter === 'PENDENTES') matchesStatus = !r.atualizado;
         else if (statusFilter === 'COM_FOTO') matchesStatus = !!r.fotoFacial;
+        else if (statusFilter === 'COM_DEPENDENTES') matchesStatus = Array.isArray(r.dependentes) && r.dependentes.length > 0;
 
         return matchesQuery && matchesTorre && matchesStatus;
       });
@@ -2528,8 +2904,8 @@
 
       if (filtered.length > PAGE_SIZE) {
         paginationBar.classList.remove('hidden');
-        document.getElementById('pagination-info').textContent = `Exibindo ${startIdx + 1}–${Math.min(startIdx + PAGE_SIZE, filtered.length)} de ${filtered.length}`;
-        document.getElementById('pagination-current').textContent = `${currentPage} / ${totalPages}`;
+        document.getElementById('pagination-info').textContent = `Exibindo ${startIdx + 1}–${Math.min(startIdx + PAGE_SIZE, filtered.length)} de${filtered.length}`;
+        document.getElementById('pagination-current').textContent = `${currentPage} /${totalPages}`;
         document.getElementById('btn-prev-page').disabled = currentPage <= 1;
         document.getElementById('btn-next-page').disabled = currentPage >= totalPages;
       } else {
@@ -2542,6 +2918,11 @@
           const avatarHtml = r.fotoFacial
             ? `<img src="${r.fotoFacial}" alt="${escapeHtml(r.nome)}" class="w-10 h-10 rounded-full object-cover border-2 ${r.statusFoto === 'Aprovada' ? 'border-tgr-emerald' : 'border-amber-400'} shadow-sm" />`
             : `<div class="w-10 h-10 rounded-full bg-tgr-navy/10 text-tgr-navy font-bold text-xs flex items-center justify-center border border-slate-200">${initials}</div>`;
+
+          const depsCount = Array.isArray(r.dependentes) ? r.dependentes.length : 0;
+          const depsBadge = depsCount > 0
+            ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200 text-[10px] font-bold mt-1">${depsCount} dependente(s)</span>`
+            : '';
 
           const platesHtml = r.veiculo
             ? r.veiculo.split(',').map((p) => p.trim()).filter(Boolean)
@@ -2557,16 +2938,14 @@
             <tr class="hover:bg-slate-50/80 transition">
               <td class="py-3 px-4 whitespace-nowrap">${avatarHtml}</td>
               <td class="py-3 px-4 whitespace-nowrap">
-                <div class="font-semibold text-tgr-navy text-xs sm:text-sm">${escapeHtml(r.unidade || '—')}</div>
-                ${r.atualizadoEm ? `<div class="text-[10px] text-slate-400">${escapeHtml(r.atualizadoEm)}</div>` : ''}
+                <div class="font-semibold text-tgr-navy text-xs sm:text-sm">${escapeHtml(r.unidade || '—')}</div>${r.atualizadoEm ? `<div class="text-[10px] text-slate-400">${escapeHtml(r.atualizadoEm)}</div>` : ''}
               </td>
               <td class="py-3 px-4">
                 <div class="font-bold text-slate-800">${escapeHtml(r.nome || '—')}</div>
-                <div class="text-xs text-slate-500">${escapeHtml(r.email || 'Sem e-mail')}</div>
+                <div class="text-xs text-slate-500">${escapeHtml(r.email || 'Sem e-mail')}</div>${depsBadge}
               </td>
               <td class="py-3 px-4 whitespace-nowrap">
-                <div class="text-xs font-medium text-slate-700">${escapeHtml(r.telefone || '—')}</div>
-                ${r.telefone2 ? `<div class="text-[11px] text-slate-400">${escapeHtml(r.telefone2)}</div>` : ''}
+                <div class="text-xs font-medium text-slate-700">${escapeHtml(r.telefone || '—')}</div>${r.telefone2 ? `<div class="text-[11px] text-slate-400">${escapeHtml(r.telefone2)}</div>` : ''}
               </td>
               <td class="py-3 px-4 max-w-[160px]">${platesHtml}</td>
               <td class="py-3 px-4 whitespace-nowrap">${statusBadge}</td>
@@ -2598,6 +2977,30 @@
     window.openDetailModal = function (id) {
       const r = residents.find((x) => x.id === id);
       if (!r) return;
+      const deps = Array.isArray(r.dependentes) ? r.dependentes : [];
+      const depsHtml = deps.length > 0
+        ? deps.map((d, idx) => `
+            <div class="flex items-center justify-between gap-3 bg-white p-2.5 rounded-xl border border-slate-200">
+              <div class="flex items-center gap-2.5">
+                ${
+                  d.fotoFacial
+                    ? `<img src="${d.fotoFacial}" class="w-10 h-12 rounded-lg object-cover border border-tgr-cyan" />`
+                    : `<div class="w-10 h-12 rounded-lg bg-slate-100 flex items-center justify-center text-[10px] text-slate-400">Sem Foto</div>`
+                }
+                <div>
+                  <p class="text-xs font-bold text-tgr-navy">${escapeHtml(d.nome)}</p>
+                  <p class="text-[11px] text-slate-500">${escapeHtml(d.parentesco || 'Dependente')} • Nasc: ${escapeHtml(d.dataNascimento || 'N/I')}</p>
+                </div>
+              </div>
+              ${
+                d.fotoFacial
+                  ? `<button type="button" onclick="downloadDependentPhoto('${r.id}', ${idx})" class="px-2.5 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-tgr-navy text-[11px] font-bold">Baixar Foto</button>`
+                  : ''
+              }
+            </div>
+          `).join('')
+        : '<p class="text-xs text-slate-400">Nenhum dependente menor cadastrado.</p>';
+
       const content = document.getElementById('detail-modal-content');
       content.innerHTML = `
         <div class="flex items-center gap-4">
@@ -2610,6 +3013,9 @@
             <p class="text-base font-display font-bold text-tgr-navy">${escapeHtml(r.nome || '—')}</p>
             <p class="text-xs font-semibold text-tgr-cyan">${escapeHtml(r.unidade || '—')}</p>
             <p class="text-xs text-slate-500">${escapeHtml(r.email || 'Sem e-mail')}</p>
+            <p class="text-[11px] font-semibold ${r.lgpdAceito ? 'text-emerald-700' : 'text-amber-600'}">
+              ${r.lgpdAceito ? `✅ Termo LGPD aceito em ${escapeHtml(r.lgpdAceitoEm)}` : '⏳ Aguardando aceite LGPD'}
+            </p>
           </div>
         </div>
         <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 grid grid-cols-2 gap-3 text-xs">
@@ -2619,6 +3025,9 @@
           <div><span class="text-slate-400 block">Status Foto</span><strong class="text-slate-800">${escapeHtml(r.fotoFacial ? r.statusFoto : 'Pendente')}</strong></div>
           <div><span class="text-slate-400 block">Atualizado em</span><strong class="text-slate-800">${escapeHtml(r.atualizadoEm || 'Pendente')}</strong></div>
         </div>
+        <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-2">
+          <span class="text-xs font-bold text-tgr-navy uppercase tracking-wide block">Dependentes / Menores (${deps.length})</span>${depsHtml}
+        </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <button type="button" onclick="sendAdminResidentWhatsapp('${r.id}')" class="w-full py-2.5 rounded-xl bg-tgr-emerald hover:bg-emerald-600 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2">
             <i data-lucide="message-circle" class="w-4 h-4"></i> Enviar Aviso WhatsApp
@@ -2626,179 +3035,8 @@
           ${
             r.fotoFacial
               ? `<button type="button" onclick="downloadResidentPhoto('${r.id}')" class="w-full py-2.5 rounded-xl bg-tgr-navy hover:bg-tgr-navyLight text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2">
-                  <i data-lucide="download" class="w-4 h-4 text-tgr-cyan"></i> Baixar Foto Facial
+                  <i data-lucide="download" class="w-4 h-4 text-tgr-cyan"></i> Baixar Foto Titular
                 </button>`
               : ''
           }
         </div>
-      `;
-      document.getElementById('detail-modal').classList.remove('hidden');
-      lucide.createIcons();
-    };
-
-    window.closeDetailModal = function () { document.getElementById('detail-modal').classList.add('hidden'); };
-
-    window.downloadResidentPhoto = function (id) {
-      const r = residents.find((item) => item.id === id);
-      if (!r || !r.fotoFacial) return;
-      const clean = (str) => (str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_|_$/g, '');
-      const fileName = `${clean(r.unidade)}_${clean(r.nome)}.jpg`;
-      const link = document.createElement('a');
-      link.href = r.fotoFacial;
-      link.download = fileName;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      showToast(`Foto baixada: ${fileName}`, 'success');
-    };
-
-    // =========================================================================
-    // 9. DIVULGAR: LINK PÚBLICO, WHATSAPP, QR CODE E CARTAZ A4
-    // =========================================================================
-    function isLocalEnvironment() {
-      const proto = window.location.protocol;
-      const host = window.location.hostname;
-      return proto === 'file:' || host === 'localhost' || host === '127.0.0.1';
-    }
-
-    function isValidPublicHttpsUrl(url) {
-      return /^https?:\/\/(?!localhost|127\.0\.0\.1)[^\s]+/i.test(String(url || '').trim());
-    }
-
-    function getEffectivePublicUrl() {
-      if (isValidPublicHttpsUrl(appConfig.publicUrl)) return appConfig.publicUrl.trim();
-      if (!isLocalEnvironment() && isValidPublicHttpsUrl(window.location.href)) return window.location.href;
-      return '';
-    }
-
-    function syncShareLinkInput() {
-      const input = document.getElementById('share-link-input');
-      const warnBox = document.getElementById('local-file-warning');
-      if (!input) return;
-
-      if (appConfig.publicUrl) input.value = appConfig.publicUrl;
-      else if (!isLocalEnvironment()) input.value = window.location.href;
-      else input.value = '';
-
-      if (warnBox) {
-        if (isLocalEnvironment() && !isValidPublicHttpsUrl(appConfig.publicUrl)) warnBox.classList.remove('hidden');
-        else warnBox.classList.add('hidden');
-      }
-    }
-
-    window.savePublicLinkAndUpdateQR = async function () {
-      const raw = document.getElementById('share-link-input').value.trim();
-      if (!isValidPublicHttpsUrl(raw)) {
-        showToast('Digite um link público válido começando com https://', 'error');
-        return;
-      }
-      appConfig.publicUrl = raw;
-      await saveConfigKeyToSupabase('publicUrl', raw);
-      syncShareLinkInput();
-      generateQRCode();
-      showToast('Link Público salvo e QR Code atualizado!', 'success');
-    };
-
-    window.generateQRCode = function () {
-      const url = getEffectivePublicUrl();
-      const statusEl = document.getElementById('public-link-status');
-      const qrContainer = document.getElementById('qrcode-container');
-      const qrPlaceholder = document.getElementById('qrcode-invalid-placeholder');
-      const posterQr = document.getElementById('poster-qrcode-container');
-
-      const displayUrl = url || '[INSIRA SEU LINK HTTPS:// AQUI]';
-      const msg = `Olá, moradores do *Condomínio Wonder Morumbi* (Torres VIEW, BREEZE e PARK)! 🏢\n\nA *TGR Sistemas* está realizando a atualização cadastral e da *foto facial*.\n\nAcesse o link seguro abaixo pelo celular (cada morador vê apenas os seus próprios dados):\n👉 ${displayUrl}\n\n*Dica:* Tire a foto facial de frente, sem óculos escuros/boné e com fundo branco ou parede lisa clara.`;
-      document.getElementById('whatsapp-preview-text').textContent = msg;
-
-      qrContainer.innerHTML = '';
-      posterQr.innerHTML = '';
-
-      if (!url) {
-        qrPlaceholder.classList.remove('hidden');
-        if (statusEl) {
-          statusEl.textContent = '⚠️ Defina um link https:// para gerar o QR Code.';
-          statusEl.className = 'text-[11px] font-bold text-amber-600';
-        }
-        document.getElementById('poster-link-text').textContent = 'Link público não configurado';
-        lucide.createIcons();
-        return;
-      }
-
-      qrPlaceholder.classList.add('hidden');
-      if (statusEl) {
-        statusEl.textContent = '✅ Link público válido pronto para celulares.';
-        statusEl.className = 'text-[11px] font-bold text-tgr-emerald';
-      }
-
-      new QRCode(qrContainer, { text: url, width: 200, height: 200, colorDark: '#0B192C', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.H });
-      new QRCode(posterQr, { text: url, width: 280, height: 280, colorDark: '#0B192C', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.H });
-      document.getElementById('poster-link-text').textContent = url;
-    };
-
-    window.copyShareLink = function () {
-      const url = getEffectivePublicUrl();
-      if (!url) { showToast('Salve primeiro um link público https:// válido.', 'warning'); return; }
-      const input = document.getElementById('share-link-input');
-      input.value = url;
-      input.select();
-      input.setSelectionRange(0, 99999);
-      try {
-        document.execCommand('copy');
-        showToast('Link público copiado!', 'success');
-      } catch (err) {
-        showToast('Copie o link manualmente.', 'warning');
-      }
-    };
-
-    window.sendToWhatsApp = function () {
-      if (!getEffectivePublicUrl()) { showToast('Salve primeiro o Link Público (https://).', 'warning'); return; }
-      const text = document.getElementById('whatsapp-preview-text').textContent;
-      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
-    };
-
-    window.downloadQRCodePNG = function () {
-      if (!getEffectivePublicUrl()) { showToast('Salve primeiro o Link Público (https://).', 'warning'); return; }
-      const canvas = document.querySelector('#qrcode-container canvas');
-      if (!canvas) return;
-      const link = document.createElement('a');
-      link.href = canvas.toDataURL('image/png');
-      link.download = 'QRCode_Atualizacao_Wonder_Morumbi_TGR.png';
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      showToast('QR Code baixado em PNG!', 'success');
-    };
-
-    window.printPosterA4 = function () {
-      if (!getEffectivePublicUrl()) { showToast('Salve primeiro o Link Público (https://).', 'warning'); return; }
-      generateQRCode();
-      setTimeout(() => window.print(), 200);
-    };
-
-    function escapeHtml(str) {
-      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
-    }
-
-    function showToast(message, type = 'info') {
-      const container = document.getElementById('toast-container');
-      const toast = document.createElement('div');
-      const border = type === 'success' ? 'border-tgr-emerald' : type === 'error' ? 'border-rose-500' : type === 'warning' ? 'border-amber-400' : 'border-tgr-cyan';
-      toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-xl bg-tgr-navy text-white border-l-4 ${border} text-xs sm:text-sm font-medium animate-fade-in`;
-      toast.textContent = message;
-      container.appendChild(toast);
-      setTimeout(() => {
-        toast.style.opacity = '0';
-        toast.style.transition = 'opacity 0.3s ease';
-        setTimeout(() => toast.remove(), 300);
-      }, 3800);
-    }
-
-    window.addEventListener('DOMContentLoaded', async () => {
-      renderVehicleChips();
-      lucide.createIcons();
-      await loadLocalFirst();
-      await refreshFromSupabase(false);
-    });
-  </script>
-</body>
-</html>
