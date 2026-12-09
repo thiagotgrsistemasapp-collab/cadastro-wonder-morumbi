@@ -304,7 +304,7 @@
                   id="lookup-apto"
                   type="text"
                   required
-                  placeholder="Ex: 06, 45, 112"
+                  placeholder="Ex: 00, 06, 45, 112"
                   class="w-full px-3.5 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-tgr-cyan focus:bg-white transition"
                 />
               </div>
@@ -452,7 +452,7 @@
                     id="input-apto"
                     type="text"
                     required
-                    placeholder="Ex: 06, 45, 112"
+                    placeholder="Ex: 00, 06, 45, 112"
                     class="w-full px-3.5 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-tgr-cyan focus:bg-white transition"
                   />
                 </div>
@@ -1635,7 +1635,7 @@
           updatePinStatusUI();
           syncShareLinkInput();
         }
-        updateStorageBadge('cloud', 'Conexão Segura (TGR / LGPD)');
+        updateStorageBadge('cloud', 'Sincronizado na Nuvem (Supabase)');
       } catch (e) {
         updateStorageBadge('local', 'Conexão Local');
       }
@@ -1769,9 +1769,6 @@
       }
     }
 
-    // =========================================================================
-    // ACEITE PRÉVIO DA LGPD (CORRIGIDO PARA GARANTIR ATIVAÇÃO DO BOTÃO)
-    // =========================================================================
     window.toggleLgpdContinueButton = function () {
       const checkbox = document.getElementById('lgpd-consent-checkbox');
       const btn = document.getElementById('btn-accept-lgpd');
@@ -2055,6 +2052,14 @@
       return String(str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
     }
 
+    function normalizeAptoNumber(str) {
+      const cleaned = String(str || '').trim().toLowerCase();
+      if (!cleaned) return '';
+      // Preserva "0" ou "00" se o apartamento for exatamente zero; remove zeros à esquerda em números maiores
+      const stripped = cleaned.replace(/^0+(?=\d)/, '');
+      return stripped || '0';
+    }
+
     function digitsOnly(str) {
       return String(str || '').replace(/\D/g, '');
     }
@@ -2081,7 +2086,7 @@
       else if (u) torre = 'Outra';
 
       const aptoMatch = u.match(/(?:apartamento|apto|ap\.?|unidade)\s*[-:]?\s*([a-z0-9]+)/i) || u.match(/(\d+[a-z]?)\s*$/i);
-      const apto = aptoMatch ? aptoMatch[1].replace(/^0+(?=\d)/, '') : '';
+      const apto = aptoMatch ? normalizeAptoNumber(aptoMatch[1]) : '';
       return { torre, apto };
     }
 
@@ -2366,11 +2371,12 @@
       backToResidentGate();
     };
 
+    // Busca aprimorada: suporta apartamento "00"/"0", "Outra" torre e busca por e-mail/telefone ou unidade
     document.getElementById('resident-lookup-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const torreSel = document.getElementById('lookup-torre').value;
       const aptoRaw = document.getElementById('lookup-apto').value.trim();
-      const aptoInput = aptoRaw.replace(/^0+(?=\d)/, '');
+      const aptoNorm = normalizeAptoNumber(aptoRaw);
       const confirmRaw = document.getElementById('lookup-confirm').value.trim();
       const confirmNorm = normalizeText(confirmRaw);
       const confirmDigits = digitsOnly(confirmRaw);
@@ -2378,7 +2384,7 @@
       const errorBox = document.getElementById('lookup-error-box');
       errorBox.classList.add('hidden');
 
-      if (!torreSel || !aptoInput || !confirmRaw) {
+      if (!torreSel || !aptoNorm || !confirmRaw) {
         showToast('Preencha Torre, Apartamento e seu E-mail ou Telefone.', 'warning');
         return;
       }
@@ -2391,29 +2397,37 @@
       try {
         let candidates = [];
         if (sb) {
-          const { data, error } = await sb
-            .from('moradores')
-            .select('*')
-            .ilike('unidade', `%${aptoInput}%`)
-            .limit(40);
-          if (!error && Array.isArray(data)) {
-            candidates = data.map(fromDbRow);
+          // Busca por e-mail ou por unidade
+          const queryFilters = [];
+          if (confirmRaw.includes('@')) {
+            queryFilters.push(sb.from('moradores').select('*').ilike('email', confirmRaw).limit(20));
           }
+          if (aptoRaw) {
+            queryFilters.push(sb.from('moradores').select('*').ilike('unidade', `%${aptoRaw}%`).limit(50));
+          }
+          if (aptoNorm && aptoNorm !== aptoRaw) {
+            queryFilters.push(sb.from('moradores').select('*').ilike('unidade', `%${aptoNorm}%`).limit(50));
+          }
+
+          const results = await Promise.all(queryFilters);
+          const seenIds = new Set();
+          results.forEach(({ data, error }) => {
+            if (!error && Array.isArray(data)) {
+              data.forEach((row) => {
+                if (!seenIds.has(row.id)) {
+                  seenIds.add(row.id);
+                  candidates.push(fromDbRow(row));
+                }
+              });
+            }
+          });
         }
+
         if (candidates.length === 0) {
-          const localList = await idbGetAllResidents();
-          candidates = localList;
+          candidates = await idbGetAllResidents();
         }
 
         const matched = candidates.find((r) => {
-          const parsed = extractTorreApto(r.unidade);
-          const rTorre = r.torre || parsed.torre;
-          const rApto = String(r.apartamento || parsed.apto || '').replace(/^0+(?=\d)/, '');
-
-          const torreOk = normalizeText(rTorre) === normalizeText(torreSel) || normalizeText(r.unidade).includes(normalizeText(torreSel));
-          const aptoOk = normalizeText(rApto) === normalizeText(aptoInput);
-          if (!torreOk || !aptoOk) return false;
-
           const emailOk = r.email && normalizeText(r.email) === confirmNorm;
           const tel1Digits = digitsOnly(r.telefone);
           const tel2Digits = digitsOnly(r.telefone2);
@@ -2422,7 +2436,23 @@
             ((tel1Digits && (tel1Digits.endsWith(confirmDigits) || confirmDigits.endsWith(tel1Digits))) ||
               (tel2Digits && (tel2Digits.endsWith(confirmDigits) || confirmDigits.endsWith(tel2Digits))));
 
-          return emailOk || telOk;
+          if (!emailOk && !telOk) return false;
+
+          const parsed = extractTorreApto(r.unidade);
+          const rTorre = r.torre || parsed.torre;
+          const rApto = normalizeAptoNumber(r.apartamento || parsed.apto || '');
+
+          const torreOk =
+            torreSel === 'Outra' ||
+            normalizeText(rTorre) === normalizeText(torreSel) ||
+            normalizeText(r.unidade).includes(normalizeText(torreSel));
+
+          const aptoOk =
+            rApto === aptoNorm ||
+            normalizeText(r.unidade).includes(normalizeText(aptoRaw)) ||
+            !rApto;
+
+          return torreOk && aptoOk;
         });
 
         if (!matched) {
@@ -2441,7 +2471,7 @@
     function openPrefilledResidentForm(r) {
       const parsed = extractTorreApto(r.unidade);
       document.getElementById('edit-resident-id').value = r.id;
-      document.getElementById('input-torre').value = r.torre || parsed.torre || '';
+      document.getElementById('input-torre').value = r.torre || parsed.torre || 'Outra';
       document.getElementById('input-apto').value = r.apartamento || parsed.apto || '';
       document.getElementById('input-nome').value = r.nome || '';
       document.getElementById('input-email').value = r.email || '';
